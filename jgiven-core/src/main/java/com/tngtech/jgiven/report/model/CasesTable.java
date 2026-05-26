@@ -8,8 +8,11 @@ import java.util.Optional;
  * Represents multiple scenario cases as a table structure for simpler reporting.
  */
 public class CasesTable {
+
     private final List<String> placeHolders;
+
     private final boolean withDescriptions;
+
     private final List<CaseRow> rows;
 
     /**
@@ -29,18 +32,18 @@ public class CasesTable {
      * The placeholders of the data table.
      */
     public List<String> placeholders() {
-        return Collections.unmodifiableList(placeHolders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDescriptions() {
-        return withDescriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The rows of the table, not including the header.
      */
     public List<CaseRow> rows() {
-        return Collections.unmodifiableList(rows);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -49,11 +52,17 @@ public class CasesTable {
     public static class CaseRow {
 
         private final int rowNumber;
+
         private final String description;
+
         private final List<String> arguments;
+
         private final ExecutionStatus executionStatus;
+
         private final long durationInNanos;
+
         private final String errorMessage;
+
         private final List<String> stackTrace;
 
         /**
@@ -67,14 +76,7 @@ public class CasesTable {
          * @param errorMessage the case's error message if any
          * @param stackTrace the case's stackTrace if any
          */
-        public CaseRow(final int rowNumber,
-                final String description,
-                final List<String> arguments,
-                final ExecutionStatus executionStatus,
-                final long durationInNanos,
-                final String errorMessage,
-                final List<String> stackTrace) {
-
+        public CaseRow(final int rowNumber, final String description, final List<String> arguments, final ExecutionStatus executionStatus, final long durationInNanos, final String errorMessage, final List<String> stackTrace) {
             this.rowNumber = rowNumber;
             this.description = description;
             this.arguments = arguments;
@@ -88,52 +90,49 @@ public class CasesTable {
          * The row number starting from 1.
          */
         public int rowNumber() {
-            return rowNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The case description.
          */
         public Optional<String> description() {
-            return Optional.ofNullable(description);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The argument values of the case.
          */
         public List<String> arguments() {
-            return Collections.unmodifiableList(arguments);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The execution status of the case.
          */
         public ExecutionStatus status() {
-            return executionStatus;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The duration of the case.
          */
         public long durationInNanos() {
-            return durationInNanos;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * The error message of the case if any.
          */
         public Optional<String> errorMessage() {
-            return Optional.ofNullable(errorMessage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          *  The stack trace of the case if any.
          */
         public List<String> stackTrace() {
-            if (stackTrace == null) {
-                return Collections.emptyList();
-            }
-            return Collections.unmodifiableList(stackTrace);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

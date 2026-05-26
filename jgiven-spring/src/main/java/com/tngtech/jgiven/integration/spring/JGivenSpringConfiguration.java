@@ -14,12 +14,11 @@ public class JGivenSpringConfiguration {
 
     @Bean
     public SpringStageCreator springStageCreator() {
-        return new SpringStageCreator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Bean
     public static JGivenBeanFactoryPostProcessor jGivenPostBeanProcessor() {
-        return new JGivenBeanFactoryPostProcessor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

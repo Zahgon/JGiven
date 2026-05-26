@@ -13,9 +13,9 @@ import java.lang.annotation.Target;
  * @since 0.15.0
  */
 @Documented
-@AnnotationFormat( value = POJOAnnotationFormatter.class )
-@Retention( RetentionPolicy.RUNTIME )
-@Target( { ElementType.PARAMETER, ElementType.ANNOTATION_TYPE } )
+@AnnotationFormat(value = POJOAnnotationFormatter.class)
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ ElementType.PARAMETER, ElementType.ANNOTATION_TYPE })
 public @interface POJOFormat {
 
     /**
@@ -32,32 +32,32 @@ public @interface POJOFormat {
      * </ul>
      */
     enum BracketsEnum {
-        NONE( "", "" ),
-        PARENTHESES( "(", ")" ),
-        SQUARE( "[", "]" ),
-        BRACES( "{", "}" ),
-        POINTY( "<", ">" ),
-        CHEVRONS( "<<", ">>" ),
-        DOUBLE_QUOTE( "\"", "\"" ),
-        SINGLE_QUOTE( "'", "'" ),
-        ;
+
+        NONE("", ""),
+        PARENTHESES("(", ")"),
+        SQUARE("[", "]"),
+        BRACES("{", "}"),
+        POINTY("<", ">"),
+        CHEVRONS("<<", ">>"),
+        DOUBLE_QUOTE("\"", "\""),
+        SINGLE_QUOTE("'", "'");
 
         private String opening;
+
         private String closing;
 
-        BracketsEnum( String opening, String closing ) {
+        BracketsEnum(String opening, String closing) {
             this.opening = opening;
             this.closing = closing;
         }
 
         public String getOpening() {
-            return opening;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getClosing() {
-            return closing;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -80,7 +80,6 @@ public @interface POJOFormat {
     /**
      * Whether or not columns with only {@code null} values are shown or not.
      * Default is to not show them.
-     *
      */
     boolean includeNullColumns() default false;
 
@@ -113,7 +112,6 @@ public @interface POJOFormat {
      * The {@link NamedFormat} defined in this set will be used when formatting
      * POJOs fields.<br>
      * </p>
-     *
      */
     Class<? extends Annotation> fieldFormatsAnnotation() default Annotation.class;
 
@@ -132,5 +130,4 @@ public @interface POJOFormat {
      * @See {@link #fieldFormatsAnnotation()}
      */
     NamedFormat[] fieldFormats() default {};
-
 }

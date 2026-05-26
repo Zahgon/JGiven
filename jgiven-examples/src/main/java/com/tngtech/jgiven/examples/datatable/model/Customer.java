@@ -4,21 +4,22 @@ import com.tngtech.jgiven.annotation.Formatf;
 import com.tngtech.jgiven.annotation.Quoted;
 
 public class Customer {
+
     String name;
 
-    @Formatf( value = "(quoted at POJO field level) %s" )
+    @Formatf(value = "(quoted at POJO field level) %s")
     @Quoted
     String email;
 
     Address shippingAddress;
 
-    public Customer( String name, String email ) {
+    public Customer(String name, String email) {
         super();
         this.name = name;
         this.email = email;
     }
 
-    public Customer( String name, String email, Address shippingAddress ) {
+    public Customer(String name, String email, Address shippingAddress) {
         super();
         this.name = name;
         this.email = email;
@@ -26,15 +27,14 @@ public class Customer {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEmail() {
-        return email;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Address getShippingAddress() {
-        return shippingAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

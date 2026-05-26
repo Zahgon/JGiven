@@ -5,7 +5,8 @@ import com.google.common.collect.FluentIterable;
 
 public final class WordUtil {
 
-    private WordUtil() {}
+    private WordUtil() {
+    }
 
     /**
      * Returns the given text with the first letter in upper case.
@@ -21,66 +22,45 @@ public final class WordUtil {
      * @param text the text to capitalize
      * @return text with the first letter in upper case
      */
-    public static String capitalize( String text ) {
-        if( text == null || text.isEmpty() ) {
-            return text;
-        }
-        return text.substring( 0, 1 ).toUpperCase().concat( text.substring( 1, text.length() ) );
+    public static String capitalize(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String lowerCaseFirstChar( String text ) {
-        if( text == null || text.isEmpty() ) {
-            return text;
-        }
-        return text.substring( 0, 1 ).toLowerCase().concat( text.substring( 1, text.length() ) );
+    public static String lowerCaseFirstChar(String text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String camelCase( String string ) {
-        return lowerCaseFirstChar( Joiner.on( "" )
-            .join( FluentIterable.from( Splitter.on( '_' ).split( string ) ).transform( capitalize() ) ) );
+    public static String camelCase(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Function<String, String> capitalize() {
         return new Function<String, String>() {
+
             @Override
-            public String apply( String arg ) {
-                return capitalize( arg );
+            public String apply(String arg) {
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         };
     }
 
-    public static String splitCamelCaseToReadableText( String camelCase ) {
-        // this implementation is due to http://stackoverflow.com/users/276101/polygenelubricants
-        // it is taken from his answer to
-        // http://stackoverflow.com/questions/2559759/how-do-i-convert-camelcase-into-human-readable-names-in-java
-        return camelCase.replaceAll(
-            String.format( "%s|%s|%s",
-                "(?<=[A-Z])(?=[A-Z][a-z])",
-                "(?<=[^A-Z])(?=[A-Z])",
-                "(?<=[A-Za-z])(?=[^A-Za-z])"
-                ),
-            " "
-            );
+    public static String splitCamelCaseToReadableText(String camelCase) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String camelCaseToCapitalizedReadableText( String camelCase ) {
-        return WordUtil.capitalize( camelCaseToReadableText( camelCase ) );
+    public static String camelCaseToCapitalizedReadableText(String camelCase) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String camelCaseToReadableText( String camelCase ) {
-        return CaseFormat.UPPER_CAMEL.to( CaseFormat.LOWER_UNDERSCORE, camelCase ).replace( '_', ' ' );
+    public static String camelCaseToReadableText(String camelCase) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String fromSnakeCase( String name ) {
-        return name.replace( '_', ' ' );
+    public static String fromSnakeCase(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static boolean isAllUpperCase( String name ) {
-        for (int i = 0; i < name.length(); i++) {
-            if (!Ascii.isUpperCase( name.charAt( i ))) {
-                return false;
-            }
-        }
-        return true;
+    public static boolean isAllUpperCase(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

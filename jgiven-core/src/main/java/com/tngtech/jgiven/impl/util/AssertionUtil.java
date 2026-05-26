@@ -8,24 +8,19 @@ import com.tngtech.jgiven.exception.JGivenInternalDefectException;
  */
 public class AssertionUtil {
 
-    public static void assertNotNull( Object o ) {
-        assertNotNull( o, "Expected a value to not be null, but it apparently was null" );
+    public static void assertNotNull(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void assertNotNull( Object o, String msg ) {
-        if( o == null ) {
-            throw new JGivenInternalDefectException( msg );
-        }
+    public static void assertNotNull(Object o, String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void assertTrue( boolean condition, String msg ) {
-        if( !condition ) {
-            throw new JGivenInternalDefectException( msg );
-        }
+    public static void assertTrue(boolean condition, String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void assertFalse( boolean condition, String msg ) {
-        assertTrue( !condition, msg );
+    public static void assertFalse(boolean condition, String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

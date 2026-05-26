@@ -18,27 +18,7 @@ public class AnnotationDrivenBeanDefinitionParser implements BeanDefinitionParse
     private static final String BEAN_NAME = "com.tngtech.jgiven.integration.spring.jGivenStageAutoProxyCreator";
 
     @Override
-    public BeanDefinition parse( Element element, ParserContext parserContext ) {
-        AopNamespaceUtils.registerAutoProxyCreatorIfNecessary( parserContext, element );
-        if( !parserContext.getRegistry().containsBeanDefinition( BEAN_NAME ) ) {
-            Object eleSource = parserContext.extractSource( element );
-
-            RootBeanDefinition stageCreator = new RootBeanDefinition( SpringStageCreator.class );
-            stageCreator.setSource( eleSource );
-            stageCreator.setRole( BeanDefinition.ROLE_INFRASTRUCTURE );
-            String executorName = parserContext.getReaderContext().registerWithGeneratedName( stageCreator );
-            logger.debug( "Registered SpringStageCreator with name " + executorName );
-
-            RootBeanDefinition beanFactoryPostProcessor = new RootBeanDefinition( JGivenBeanFactoryPostProcessor.class );
-            beanFactoryPostProcessor.setRole( BeanDefinition.ROLE_INFRASTRUCTURE );
-            parserContext.getRegistry().registerBeanDefinition( BEAN_NAME, beanFactoryPostProcessor );
-
-            CompositeComponentDefinition componentDefinition = new CompositeComponentDefinition( element.getTagName(), eleSource );
-            componentDefinition.addNestedComponent( new BeanComponentDefinition( stageCreator, executorName ) );
-            componentDefinition.addNestedComponent( new BeanComponentDefinition( beanFactoryPostProcessor, BEAN_NAME ) );
-            parserContext.registerComponent( componentDefinition );
-        }
-        return null;
+    public BeanDefinition parse(Element element, ParserContext parserContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

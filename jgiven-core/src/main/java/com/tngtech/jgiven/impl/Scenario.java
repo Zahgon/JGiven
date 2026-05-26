@@ -11,38 +11,43 @@ package com.tngtech.jgiven.impl;
 public class Scenario<GIVEN, WHEN, THEN> extends ScenarioBase {
 
     private GIVEN givenStage;
+
     private WHEN whenStage;
+
     private THEN thenStage;
+
     private final Class<GIVEN> givenClass;
+
     private final Class<WHEN> whenClass;
+
     private final Class<THEN> thenClass;
 
-    private Scenario( Class<GIVEN> stageClass ) {
+    private Scenario(Class<GIVEN> stageClass) {
         this.givenClass = stageClass;
         this.whenClass = null;
         this.thenClass = null;
     }
 
-    public Scenario( Class<GIVEN> givenClass, Class<WHEN> whenClass, Class<THEN> thenClass ) {
+    public Scenario(Class<GIVEN> givenClass, Class<WHEN> whenClass, Class<THEN> thenClass) {
         this.givenClass = givenClass;
         this.whenClass = whenClass;
         this.thenClass = thenClass;
     }
 
     public GIVEN getGivenStage() {
-        return givenStage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public WHEN getWhenStage() {
-        return whenStage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public THEN getThenStage() {
-        return thenStage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addIntroWord( String word ) {
-        executor.addIntroWord( word );
+    public void addIntroWord(String word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,9 +61,8 @@ public class Scenario<GIVEN, WHEN, THEN> extends ScenarioBase {
      * @param thenClass the Then steps class
      * @return the new scenario
      */
-    public static <GIVEN, WHEN, THEN> Scenario<GIVEN, WHEN, THEN> create( Class<GIVEN> givenClass, Class<WHEN> whenClass,
-            Class<THEN> thenClass ) {
-        return new Scenario<GIVEN, WHEN, THEN>( givenClass, whenClass, thenClass );
+    public static <GIVEN, WHEN, THEN> Scenario<GIVEN, WHEN, THEN> create(Class<GIVEN> givenClass, Class<WHEN> whenClass, Class<THEN> thenClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,8 +74,8 @@ public class Scenario<GIVEN, WHEN, THEN> extends ScenarioBase {
      * @param stepsClass the class to use for given, when and then steps
      * @return the new scenario
      */
-    public static <STEPS> Scenario<STEPS, STEPS, STEPS> create( Class<STEPS> stepsClass ) {
-        return new Scenario<STEPS, STEPS, STEPS>( stepsClass );
+    public static <STEPS> Scenario<STEPS, STEPS, STEPS> create(Class<STEPS> stepsClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,59 +84,44 @@ public class Scenario<GIVEN, WHEN, THEN> extends ScenarioBase {
      * @return this for a fluent interface
      */
     @Override
-    public Scenario<GIVEN, WHEN, THEN> startScenario( String description ) {
-        super.startScenario( description );
-        return this;
-
+    public Scenario<GIVEN, WHEN, THEN> startScenario(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @SuppressWarnings("unchecked")
     protected void initialize() {
-        super.initialize();
-        if (whenClass == null) {
-            givenStage = (GIVEN) executor.addStage( givenClass );
-            whenStage = (WHEN) givenStage;
-            thenStage = (THEN) givenStage;
-        } else {
-            givenStage = executor.addStage( givenClass );
-            whenStage = executor.addStage( whenClass );
-            thenStage = executor.addStage( thenClass );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Alias for {@link #startScenario(String)}.
      */
-    public Scenario<GIVEN, WHEN, THEN> as( String description ) {
-        return startScenario( description );
+    public Scenario<GIVEN, WHEN, THEN> as(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GIVEN given() {
-        return given( "Given" );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public WHEN when() {
-        return when( "When" );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public THEN then() {
-        return then( "Then" );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public GIVEN given( String translatedGiven ) {
-        addIntroWord( translatedGiven );
-        return getGivenStage();
+    public GIVEN given(String translatedGiven) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public WHEN when( String translatedWhen ) {
-        addIntroWord( translatedWhen );
-        return getWhenStage();
+    public WHEN when(String translatedWhen) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public THEN then( String translatedThen ) {
-        addIntroWord( translatedThen );
-        return getThenStage();
+    public THEN then(String translatedThen) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

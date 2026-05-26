@@ -6,7 +6,6 @@ public class JGivenNamespaceHandler extends NamespaceHandlerSupport {
 
     @Override
     public void init() {
-        registerBeanDefinitionParser( "annotation-driven", new AnnotationDrivenBeanDefinitionParser() );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

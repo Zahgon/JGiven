@@ -17,12 +17,10 @@ import org.junit.runners.model.MultipleFailureException;
 import org.junit.runners.model.Statement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Executable;
 import java.lang.reflect.Field;
 import java.util.*;
-
 import static com.tngtech.jgiven.report.model.ExecutionStatus.*;
 import static java.lang.String.format;
 import static org.junit.Assume.assumeTrue;
@@ -33,7 +31,9 @@ import static org.junit.Assume.assumeTrue;
  * @since 0.13.0
  */
 public class JGivenMethodRule implements MethodRule {
+
     private static final String DATAPROVIDER_FRAMEWORK_METHOD = "com.tngtech.java.junit.dataprovider.DataProviderFrameworkMethod";
+
     private static final String JUNITPARAMS_STATEMENT = "junitparams.internal.InvokeParameterisedMethod";
 
     private static final Logger log = LoggerFactory.getLogger(JGivenMethodRule.class);
@@ -58,19 +58,12 @@ public class JGivenMethodRule implements MethodRule {
      * Returns the ScenarioBase instance of this rule
      */
     public ScenarioBase getScenario() {
-        return scenario;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Statement apply(final Statement base, final FrameworkMethod method, final Object target) {
-        return new Statement() {
-            @Override
-            public void evaluate() throws Throwable {
-                starting(base, method, target);
-                evaluateScenario(base);
-                setScenarioState();
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void evaluateScenario(Statement base) throws Throwable {
@@ -80,7 +73,6 @@ public class JGivenMethodRule implements MethodRule {
             classifyErroredScenarioState(t);
             throw t;
         }
-
     }
 
     private void classifyErroredScenarioState(Throwable t) throws Throwable {
@@ -103,67 +95,24 @@ public class JGivenMethodRule implements MethodRule {
     }
 
     protected void succeeded() throws Throwable {
-        scenario.finished();
-
-        // ignore test when scenario is not implemented
-        assumeTrue(EnumSet.of(SUCCESS, FAILED, ABORTED).contains(scenario.getScenarioModel().getExecutionStatus()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void failed(Throwable e) throws Throwable {
-        if (scenario.getExecutor().hasFailed()) {
-            Throwable failedException = scenario.getExecutor().getFailedException();
-            List<Throwable> errors = Lists.newArrayList(failedException, e);
-            scenario.getExecutor().setFailedException(new MultipleFailureException(errors));
-        } else {
-            scenario.getExecutor().failed(e);
-        }
-
-        scenario.finished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void aborted(Throwable e) throws Throwable {
-        if (scenario.getExecutor().hasAborted()) {
-            Throwable failedException = scenario.getExecutor().getAbortedException();
-            List<Throwable> errors = Lists.newArrayList(failedException, e);
-            scenario.getExecutor().setAbortedException(new MultipleFailureException(errors));
-        } else {
-            scenario.getExecutor().aborted(e);
-        }
-        scenario.finished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void starting(Statement base, FrameworkMethod testMethod, Object target) {
-        ReportModel reportModel = ScenarioModelHolder.getInstance().getReportModel(target.getClass());
-        scenario.setModel(reportModel);
-        scenario.getExecutor().injectStages(target);
-
-        scenario.startScenario(target.getClass(), testMethod.getMethod(), getNamedArguments(base, testMethod, target));
-
-        // inject state from the test itself
-        scenario.getExecutor().readScenarioState(target);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     static List<NamedArgument> getNamedArguments(Statement base, FrameworkMethod method, Object target) {
-        Executable constructorOrMethod = method.getMethod();
-
-        List<Object> arguments = Collections.emptyList();
-
-        if (DATAPROVIDER_FRAMEWORK_METHOD.equals(method.getClass().getCanonicalName())) {
-            arguments = getArgumentsFrom(method, "parameters");
-        }
-
-        if (JUNITPARAMS_STATEMENT.equals(base.getClass().getCanonicalName())) {
-            arguments = getArgumentsFrom(base, "params");
-        }
-
-        if (isParameterizedTest(target)) {
-            Constructor<?> constructor = getOnlyConstructor(target.getClass());
-            constructorOrMethod = constructor;
-            arguments = getArgumentsFrom(constructor, target);
-        }
-
-        return ParameterNameUtil.mapArgumentsWithParameterNames(constructorOrMethod, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Object> getArgumentsFrom(Object object, String fieldName) {
@@ -172,15 +121,10 @@ public class JGivenMethodRule implements MethodRule {
             Field field = methodClass.getDeclaredField(fieldName);
             field.setAccessible(true);
             return Arrays.asList((Object[]) field.get(object));
-
         } catch (NoSuchFieldException e) {
-            log.warn(format("Could not find field containing test method arguments in '%s'. "
-                            + "Probably the internal representation has changed. Consider writing a bug report.",
-                    methodClass.getSimpleName()), e);
+            log.warn(format("Could not find field containing test method arguments in '%s'. " + "Probably the internal representation has changed. Consider writing a bug report.", methodClass.getSimpleName()), e);
         } catch (IllegalAccessException e) {
-            log.warn(format("Not able to access field containing test method arguments in '%s'. "
-                            + "Probably the internal representation has changed. Consider writing a bug report.",
-                    methodClass.getSimpleName()), e);
+            log.warn(format("Not able to access field containing test method arguments in '%s'. " + "Probably the internal representation has changed. Consider writing a bug report.", methodClass.getSimpleName()), e);
         }
         return Collections.emptyList();
     }
@@ -193,8 +137,7 @@ public class JGivenMethodRule implements MethodRule {
     private static Constructor<?> getOnlyConstructor(Class<?> testClass) {
         Constructor<?>[] constructors = testClass.getConstructors();
         if (constructors.length != 1) {
-            log.warn("Test class can only have one public constructor, "
-                    + "see org.junit.runners.Parameterized.TestClassRunnerForParameters.validateConstructor(List<Throwable>)");
+            log.warn("Test class can only have one public constructor, " + "see org.junit.runners.Parameterized.TestClassRunnerForParameters.validateConstructor(List<Throwable>)");
         }
         return constructors[0];
     }
@@ -212,11 +155,8 @@ public class JGivenMethodRule implements MethodRule {
      */
     private static List<Object> getArgumentsFrom(Constructor<?> constructor, Object target) {
         Class<?> testClass = target.getClass();
-
         Class<?>[] constructorParamClasses = constructor.getParameterTypes();
-        List<Object> fieldValues = ReflectionUtil.getAllNonStaticFieldValuesFrom(testClass, target,
-                " Consider writing a bug report.");
-
+        List<Object> fieldValues = ReflectionUtil.getAllNonStaticFieldValuesFrom(testClass, target, " Consider writing a bug report.");
         return getTypeMatchingValuesInOrderOf(constructorParamClasses, fieldValues);
     }
 
@@ -234,10 +174,8 @@ public class JGivenMethodRule implements MethodRule {
             }
         }
         if (result.size() < expectedClasses.length) {
-            log.warn(format("Couldn't find matching values in '%s' for expected classes '%s',", valuesCopy,
-                    Arrays.toString(expectedClasses)));
+            log.warn(format("Couldn't find matching values in '%s' for expected classes '%s',", valuesCopy, Arrays.toString(expectedClasses)));
         }
         return result;
     }
-
 }

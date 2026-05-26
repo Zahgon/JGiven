@@ -10,68 +10,52 @@ import java.util.Arrays;
  *  This is an interface to create a report based on command line flags
  */
 public class ReportGenerator {
+
     private static final String ASCIIDOC_GENERATOR_FQCN = "com.tngtech.jgiven.report.asciidoc.AsciiDocReportGenerator";
+
     private static final String HTML5_REPORT_GENERATOR_FQCN = "com.tngtech.jgiven.report.html5.Html5ReportGenerator";
 
-	/**
+    /**
      * to create a custom report, extend this enum with the name of your choice
      */
     public enum Format {
-      ASCIIDOC( "asciidoc" ),
-      HTML( "html" ),
-      HTML5( "html5" ),
-      TEXT( "text" );
 
-      private final String formatName;
+        ASCIIDOC("asciidoc"), HTML("html"), HTML5("html5"), TEXT("text");
 
-        Format( String formatName) {
+        private final String formatName;
+
+        Format(String formatName) {
             this.formatName = formatName;
         }
 
-        public static Format fromStringOrNull( String value ) {
-            return Arrays.stream(Format.values())
-                    .filter(format -> format.formatName.equalsIgnoreCase((value)))
-                    .findFirst()
-                    .orElse(null);
+        public static Format fromStringOrNull(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-      public String formatName() {
-        return formatName;
-      }
+        public String formatName() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 
     /**
      * Starts the respective report (default is HTML5)
      */
-    public void generate( String... args ) {
-        var format = ConfigOptionParser.getFormat( args );
-        switch( format ) {
-            case ASCIIDOC:
-                loadReportGenerator(ASCIIDOC_GENERATOR_FQCN).generateFromCommandLine(args);
-                break;
-            case TEXT:
-                new PlainTextReportGenerator().generateFromCommandLine( args );
-                break;
-            case HTML, HTML5:
-            default:
-                loadReportGenerator(HTML5_REPORT_GENERATOR_FQCN).generateFromCommandLine(args);
-                break;
-        }
+    public void generate(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static AbstractReportGenerator loadReportGenerator(String fqcn) {
         try {
             Class<?> aClass = ReportGenerator.class.getClassLoader().loadClass(fqcn);
             return (AbstractReportGenerator) aClass.getDeclaredConstructor().newInstance();
-        } catch( ClassNotFoundException e ) {
-            throw new JGivenInstallationException( "The requested JGiven report generator seems not to be on the classpath.\n"
-                    + "Ensure that you have a dependency to the corresponding plugin." );
-        } catch( Exception e ) {
-            throw new JGivenInternalDefectException( "The report generator could not be instantiated.", e );
+        } catch (ClassNotFoundException e) {
+            throw new JGivenInstallationException("The requested JGiven report generator seems not to be on the classpath.\n" + "Ensure that you have a dependency to the corresponding plugin.");
+        } catch (Exception e) {
+            throw new JGivenInternalDefectException("The report generator could not be instantiated.", e);
         }
-	}
+    }
 
-    public static void main( String... args ) {
-        new ReportGenerator().generate( args );
+    public static void main(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

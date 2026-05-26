@@ -2,7 +2,6 @@ package com.tngtech.jgiven.impl;
 
 import java.lang.reflect.Method;
 import java.util.List;
-
 import com.tngtech.jgiven.impl.util.AssertionUtil;
 import com.tngtech.jgiven.integration.CanWire;
 import com.tngtech.jgiven.report.model.NamedArgument;
@@ -18,34 +17,36 @@ import com.tngtech.jgiven.report.model.ScenarioModel;
  * cannot be reconfigured.
  * <p>
  * {@link #initialize} should be overridden by subclasses to apply their own configuration to the scenario.
- *
  */
 public class ScenarioBase {
+
     protected ScenarioExecutor executor = new ScenarioExecutor();
+
     protected final ScenarioModelBuilder modelBuilder = new ScenarioModelBuilder();
+
     private boolean initialized = false;
 
-    public ScenarioBase() {}
+    public ScenarioBase() {
+    }
 
-    public void setModel( ReportModel reportModel ) {
-        assertNotInitialized();
-        modelBuilder.setReportModel( reportModel );
+    public void setModel(ReportModel reportModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioModel getScenarioModel() {
-        return modelBuilder.getScenarioModel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioCaseModel getScenarioCaseModel() {
-        return modelBuilder.getScenarioCaseModel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReportModel getModel() {
-        return modelBuilder.getReportModel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public <T> T addStage( Class<T> stepsClass ) {
-        return executor.addStage( stepsClass );
+    public <T> T addStage(Class<T> stepsClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,55 +55,50 @@ public class ScenarioBase {
      * @throws Throwable in case some exception has been thrown during the execution of the scenario
      */
     public void finished() throws Throwable {
-        executor.finished();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void aborted(Throwable e){
-        executor.aborted(e);
+    public void aborted(Throwable e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioExecutor getExecutor() {
-        return executor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setExecutor( ScenarioExecutor executor ) {
-        assertNotInitialized();
-        this.executor = executor;
+    public void setExecutor(ScenarioExecutor executor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void wireSteps( CanWire canWire ) {
-        executor.wireSteps( canWire );
+    public void wireSteps(CanWire canWire) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ScenarioBase startScenario( Class<?> testClass, Method method, List<NamedArgument> arguments ) {
-        performInitialization();
-        executor.startScenario( testClass, method, arguments );
-        return this;
+    public ScenarioBase startScenario(Class<?> testClass, Method method, List<NamedArgument> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ScenarioBase startScenario( String description ) {
-        performInitialization();
-        executor.startScenario( description );
-        return this;
+    public ScenarioBase startScenario(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void performInitialization() {
-        if( modelBuilder == null ) {
-            throw new IllegalStateException( "modelBuilder must be set before Scenario can be initalized." );
+        if (modelBuilder == null) {
+            throw new IllegalStateException("modelBuilder must be set before Scenario can be initalized.");
         }
-        if( !initialized ) {
-            executor.setListener( modelBuilder );
+        if (!initialized) {
+            executor.setListener(modelBuilder);
             initialize();
             initialized = true;
         }
     }
 
     protected void initialize() {
-        // extension point for two phase initialization
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void assertNotInitialized() {
-        AssertionUtil.assertTrue( !initialized, "Scenario is already initialized" );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,15 +110,15 @@ public class ScenarioBase {
      * @param sectionTitle the title of the section
      * @since 0.11.0
      */
-    public void section( String sectionTitle ) {
-        executor.addSection( sectionTitle );
+    public void section(String sectionTitle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStageCreator(StageCreator stageCreator) {
-        this.executor.setStageCreator(stageCreator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStageClassCreator(StageClassCreator stageClassCreator) {
-        this.executor.setStageClassCreator(stageClassCreator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

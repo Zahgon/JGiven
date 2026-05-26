@@ -6,7 +6,6 @@ import com.google.common.io.CharStreams;
 import com.google.common.io.Files;
 import com.tngtech.jgiven.exception.JGivenWrongUsageException;
 import com.tngtech.jgiven.impl.util.ResourceUtil;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -15,18 +14,18 @@ import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 
 /**
- * Represents an attachment of a step. 
+ * Represents an attachment of a step.
  * Attachments must be representable as a String so that it can be stored as JSON.
  * For binary attachments this means that they have to be encoded with Base64.
  * In addition, attachments must have a media type so that reporters know
  * how to present an attachment.
- * 
+ *
  * @since 0.7.0
  */
 public class Attachment {
 
     /**
-     * An optional title. 
+     * An optional title.
      * Can be {@code null}.
      */
     private String title;
@@ -59,8 +58,8 @@ public class Attachment {
     /**
      * Convenience constructor, where title is set to {@code null}
      */
-    protected Attachment( String content, MediaType mediaType ) {
-        this( content, mediaType, null );
+    protected Attachment(String content, MediaType mediaType) {
+        this(content, mediaType, null);
     }
 
     /**
@@ -70,34 +69,32 @@ public class Attachment {
      * @param mediaType the mediaType. Must not be {@code null}
      * @param title an optional title, may be {@code null}
      */
-    protected Attachment( String content, MediaType mediaType, String title ) {
-        if( mediaType == null ) {
-            throw new IllegalArgumentException( "MediaType must not be null" );
+    protected Attachment(String content, MediaType mediaType, String title) {
+        if (mediaType == null) {
+            throw new IllegalArgumentException("MediaType must not be null");
         }
-
-        if( content == null ) {
-            throw new IllegalArgumentException( "Content must not be null" );
+        if (content == null) {
+            throw new IllegalArgumentException("Content must not be null");
         }
-
         this.content = content;
         this.mediaType = mediaType;
         this.title = title;
     }
 
     /**
-     * The content of the attachment represented as a string. 
+     * The content of the attachment represented as a string.
      * Binary attachments must be encoded in Base64 format.
      */
     public String getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * The type of the attachment. 
+     * The type of the attachment.
      * It depends on the reporter how this information is used.
      */
     public MediaType getMediaType() {
-        return mediaType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +103,7 @@ public class Attachment {
      * Can be {@code null}.
      */
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,31 +111,29 @@ public class Attachment {
      * Can be {@code null}.
      */
     public String getFileName() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * An optional filename for the attachment without the file type suffix.
-     * The name can be used by reporters.  
-     * 
+     * The name can be used by reporters.
+     *
      * @since 0.9.3
      */
-    public Attachment withFileName( String fileName ) {
-        this.fileName = fileName;
-        return this;
+    public Attachment withFileName(String fileName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the title and returns {@code this}
      */
-    public Attachment withTitle( String title ) {
-        this.title = title;
-        return this;
+    public Attachment withTitle(String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Directly shows this attachment in the report.
-     * By default, the attachment is not directly shown in the scenario, 
+     * By default, the attachment is not directly shown in the scenario,
      * but referenced by a link.
      * <p>
      * Note: This currently works only for images!
@@ -148,11 +143,7 @@ public class Attachment {
      * @since 0.8.2
      */
     public Attachment showDirectly() {
-        if( !this.getMediaType().isImage() ) {
-            throw new JGivenWrongUsageException( "Only images can be directly shown" );
-        }
-        this.showDirectly = true;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,11 +151,8 @@ public class Attachment {
      * The bytes will be Base64 encoded.
      * @throws java.lang.IllegalArgumentException if mediaType is not binary
      */
-    public static Attachment fromBinaryBytes( byte[] bytes, MediaType mediaType ) {
-        if( !mediaType.isBinary() ) {
-            throw new IllegalArgumentException( "MediaType must be binary" );
-        }
-        return new Attachment(BaseEncoding.base64().encode( bytes ), mediaType, null );
+    public static Attachment fromBinaryBytes(byte[] bytes, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,8 +161,8 @@ public class Attachment {
      * @throws IOException if an I/O error occurs
      * @throws java.lang.IllegalArgumentException if mediaType is not binary
      */
-    public static Attachment fromBinaryInputStream( InputStream inputStream, MediaType mediaType ) throws IOException {
-        return fromBinaryBytes( ByteStreams.toByteArray( inputStream ), mediaType );
+    public static Attachment fromBinaryInputStream(InputStream inputStream, MediaType mediaType) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -183,13 +171,8 @@ public class Attachment {
      * @throws IOException if an I/O error occurs
      * @throws java.lang.IllegalArgumentException if mediaType is not binary
      */
-    public static Attachment fromBinaryFile( File file, MediaType mediaType ) throws IOException {
-        FileInputStream stream = new FileInputStream( file );
-        try {
-            return fromBinaryInputStream( stream, mediaType );
-        } finally {
-            ResourceUtil.close( stream );
-        }
+    public static Attachment fromBinaryFile(File file, MediaType mediaType) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,8 +180,8 @@ public class Attachment {
      * @throws IOException if an I/O error occurs
      * @throws java.lang.IllegalArgumentException if mediaType is either binary or has no specified charset
      */
-    public static Attachment fromTextFile( File file, MediaType mediaType ) throws IOException {
-        return fromText( Files.asCharSource( file, mediaType.getCharset() ).read(), mediaType );
+    public static Attachment fromTextFile(File file, MediaType mediaType) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,28 +189,25 @@ public class Attachment {
      * @throws IOException if an I/O error occurs
      * @throws java.lang.IllegalArgumentException if mediaType is either binary or has no specified charset
      */
-    public static Attachment fromTextInputStream( InputStream inputStream, MediaType mediaType ) throws IOException {
-        return fromText( CharStreams.toString( new InputStreamReader( inputStream, mediaType.getCharset() ) ), mediaType );
+    public static Attachment fromTextInputStream(InputStream inputStream, MediaType mediaType) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Equivalent to {@link com.tngtech.jgiven.attachment.Attachment#Attachment(String, MediaType)}
      * @throws java.lang.IllegalArgumentException if mediaType is binary
      */
-    public static Attachment fromText( String content, MediaType mediaType ) {
-        if( mediaType.isBinary() ) {
-            throw new IllegalArgumentException( "MediaType must not be binary" );
-        }
-        return new Attachment( content, mediaType );
+    public static Attachment fromText(String content, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a text attachment with the given content with media type text/plain.
-     * 
+     *
      * @param content the content of the attachment
      */
-    public static Attachment plainText( String content ) {
-        return fromText( content, MediaType.PLAIN_TEXT_UTF_8 );
+    public static Attachment plainText(String content) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,8 +215,8 @@ public class Attachment {
      *
      * @param content the content of the attachment
      */
-    public static Attachment xml( String content ) {
-        return fromText( content, MediaType.XML_UTF_8 );
+    public static Attachment xml(String content) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,19 +224,16 @@ public class Attachment {
      *
      * @param content the content of the attachment
      */
-    public static Attachment json( String content ) {
-        return fromText( content, MediaType.JSON_UTF_8 );
+    public static Attachment json(String content) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Equivalent to {@link com.tngtech.jgiven.attachment.Attachment#Attachment(String, MediaType)}
      * @throws java.lang.IllegalArgumentException if mediaType is not binary
      */
-    public static Attachment fromBase64( String base64encodedContent, MediaType mediaType ) {
-        if( !mediaType.isBinary() ) {
-            throw new IllegalArgumentException( "MediaType must be binary" );
-        }
-        return new Attachment( base64encodedContent, mediaType );
+    public static Attachment fromBase64(String base64encodedContent, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,6 +242,6 @@ public class Attachment {
      * @since 0.8.2
      */
     public boolean getShowDirectly() {
-        return showDirectly == null ? false : showDirectly;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

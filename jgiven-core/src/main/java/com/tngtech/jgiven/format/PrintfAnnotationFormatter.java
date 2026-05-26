@@ -9,7 +9,7 @@ import com.tngtech.jgiven.annotation.Formatf;
 public class PrintfAnnotationFormatter implements AnnotationArgumentFormatter<Formatf> {
 
     @Override
-    public String format( Object argumentToFormat, Formatf annotation ) {
-        return String.format( annotation.value(), argumentToFormat );
+    public String format(Object argumentToFormat, Formatf annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

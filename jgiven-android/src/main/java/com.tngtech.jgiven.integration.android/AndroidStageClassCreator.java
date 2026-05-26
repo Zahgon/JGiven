@@ -1,7 +1,6 @@
 package com.tngtech.jgiven.integration.android;
 
 import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
-
 import androidx.core.content.ContextCompat;
 import com.tngtech.jgiven.impl.ByteBuddyStageClassCreator;
 import net.bytebuddy.android.AndroidClassLoadingStrategy;
@@ -11,11 +10,11 @@ public class AndroidStageClassCreator extends ByteBuddyStageClassCreator {
 
     @Override
     protected ClassLoader getClassLoader(Class<?> stageClass) {
-        return getApplicationContext().getClassLoader();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ClassLoadingStrategy getClassLoadingStrategy(Class<?> stageClass) {
-        return new AndroidClassLoadingStrategy.Wrapping(ContextCompat.getCodeCacheDir(getApplicationContext()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

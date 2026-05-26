@@ -27,15 +27,22 @@ import org.gradle.util.internal.ConfigureUtil;
 public abstract class AbstractJGivenReportImpl implements JGivenReport {
 
     private File customCssFile;
+
     private File customJsFile;
+
     private String title;
+
     private boolean excludeEmptyScenarios = false;
+
     private boolean thumbnailsAreShown = true;
+
     private final String taskPath;
+
     private final String name;
+
     private final String relativeEntryPath;
 
-    public AbstractJGivenReportImpl( String name, Task task, String relativeEntryPath ) {
+    public AbstractJGivenReportImpl(String name, Task task, String relativeEntryPath) {
         Preconditions.checkNotNull(name);
         this.name = name;
         this.taskPath = task.getPath();
@@ -45,101 +52,81 @@ public abstract class AbstractJGivenReportImpl implements JGivenReport {
 
     @Override
     public AbstractReportGenerator createGenerator() {
-        AbstractReportConfig conf;
-        AbstractReportGenerator generator;
-        switch( getFormat() ) {
-            case ASCIIDOC:
-                conf = new AsciiDocReportConfig();
-                generator = new AsciiDocReportGenerator();
-                break;
-            case TEXT:
-                conf = new PlainTextReportConfig();
-                generator = new PlainTextReportGenerator();
-                break;
-            case HTML:
-            case HTML5:
-            default:
-                var customConf = new Html5ReportConfig();
-                customConf.setShowThumbnails( isThumbnailsAreShown() );
-                if (getCustomCssFile() != null) {
-                    customConf.setCustomCss( getCustomCssFile() );
-                }
-                if (getCustomJsFile() != null) {
-                    customConf.setCustomJs( getCustomJsFile() );
-                }
-                conf = customConf;
-                generator = new Html5ReportGenerator();
-                break;
-        }
-        if( getTitle() != null ) {
-            conf.setTitle( getTitle() );
-        }
-
-        conf.setTargetDir( getOutputLocation().getAsFile().get() );
-        conf.setExcludeEmptyScenarios( isExcludeEmptyScenarios() );
-        generator.setConfig( conf );
-        return generator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Internal
     public abstract ReportGenerator.Format getFormat();
 
-    @Override @Nullable public File getCustomCssFile() {
-        return customCssFile;
+    @Override
+    @Nullable
+    public File getCustomCssFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void setCustomCssFile( File customCssFile ) {
-        this.customCssFile = customCssFile;
+    @Override
+    public void setCustomCssFile(File customCssFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override @Nullable public File getCustomJsFile() {
-        return customJsFile;
+    @Override
+    @Nullable
+    public File getCustomJsFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void setCustomJsFile( File customJsFile ) {
-        this.customJsFile = customJsFile;
+    @Override
+    public void setCustomJsFile(File customJsFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override @Nullable public String getTitle() {
-        return title;
+    @Override
+    @Nullable
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void setTitle( String title ) {
-        this.title = title;
+    @Override
+    public void setTitle(String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public boolean isExcludeEmptyScenarios() {
-        return excludeEmptyScenarios;
+    @Override
+    public boolean isExcludeEmptyScenarios() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void setExcludeEmptyScenarios( boolean excludeEmptyScenarios ) {
-        this.excludeEmptyScenarios = excludeEmptyScenarios;
+    @Override
+    public void setExcludeEmptyScenarios(boolean excludeEmptyScenarios) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public boolean isThumbnailsAreShown() {
-        return thumbnailsAreShown;
+    @Override
+    public boolean isThumbnailsAreShown() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public void setThumbnailsAreShown( boolean thumbnailsAreShown ) {
-        this.thumbnailsAreShown = thumbnailsAreShown;
+    @Override
+    public void setThumbnailsAreShown(boolean thumbnailsAreShown) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
     public File getEntryPoint() {
-        return new File(this.getOutputLocation().getAsFile().getOrNull(), this.relativeEntryPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nonnull
     public String getDisplayName() {
-        return "Report generated by task '" + taskPath + "' (" + name + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -153,12 +140,11 @@ public abstract class AbstractJGivenReportImpl implements JGivenReport {
     @Override
     @Nonnull
     public Report.OutputType getOutputType() {
-        return Report.OutputType.DIRECTORY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Report configure(Closure configure) {
-        return ConfigureUtil.configureSelf(configure, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

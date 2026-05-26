@@ -1,10 +1,15 @@
 package com.tngtech.jgiven.examples.datatable.model;
 
 public class Address {
+
     String street;
+
     String zipCode;
+
     String city;
+
     String state;
+
     String country;
 
     private Address() {
@@ -12,62 +17,55 @@ public class Address {
     }
 
     public static class AddressBuilder {
+
         Address instance;
 
-        public AddressBuilder street( String street ) {
-            this.instance.street = street;
-            return this;
+        public AddressBuilder street(String street) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public AddressBuilder zipCode( String zipCode ) {
-            this.instance.zipCode = zipCode;
-            return this;
+        public AddressBuilder zipCode(String zipCode) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public AddressBuilder city( String city ) {
-            this.instance.city = city;
-            return this;
+        public AddressBuilder city(String city) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public AddressBuilder state( String state ) {
-            this.instance.state = state;
-            return this;
+        public AddressBuilder state(String state) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public AddressBuilder country( String country ) {
-            this.instance.country = country;
-            return this;
+        public AddressBuilder country(String country) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Address build() {
-            return instance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public static AddressBuilder builder() {
-        AddressBuilder b = new AddressBuilder();
-        b.instance = new Address();
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStreet() {
-        return street;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCity() {
-        return city;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getZipCode() {
-        return zipCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getState() {
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCountry() {
-        return country;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

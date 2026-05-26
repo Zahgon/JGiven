@@ -1,7 +1,6 @@
 package com.tngtech.jgiven.report.config;
 
 import com.tngtech.jgiven.report.config.converter.StringConverter;
-
 import java.util.List;
 import java.util.Map;
 
@@ -13,112 +12,120 @@ import java.util.Map;
 public class ConfigOption {
 
     private String longName;
+
     private String shortName;
+
     private CommandLineOption commandLineOption;
+
     private String propertyString;
+
     private String envString;
 
     private String description;
+
     private boolean optional = false;
+
     private boolean hasArgument = false;
+
     private boolean hasDefault = false;
+
     private Object value;
+
     private StringConverter converter;
 
     public String getLongName() {
-        return longName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setLongName( String longName ) {
-        this.longName = longName;
+    public void setLongName(String longName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getShortName() {
-        return shortName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setShortName( String shortName ) {
-        this.shortName = shortName;
+    public void setShortName(String shortName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CommandLineOption getCommandLineOption() {
-        return commandLineOption;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setCommandLineOption( CommandLineOption commandLineOption ) {
-        this.commandLineOption = commandLineOption;
+    public void setCommandLineOption(CommandLineOption commandLineOption) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPropertyString() {
-        return propertyString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setPropertyString( String propertyString ) {
-        this.propertyString = propertyString;
+    public void setPropertyString(String propertyString) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEnvString() {
-        return envString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setEnvString( String envString ) {
-        this.envString = envString;
+    public void setEnvString(String envString) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDescription( String description ) {
-        this.description = description;
+    public void setDescription(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOptional() {
-        return optional;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setOptional( boolean optional ) {
-        this.optional = optional;
+    public void setOptional(boolean optional) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isHasArgument() {
-        return hasArgument;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setHasArgument( boolean hasArgument ) {
-        this.hasArgument = hasArgument;
+    public void setHasArgument(boolean hasArgument) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDefault() {
-        return hasDefault;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setHasDefault( boolean hasDefault ) {
-        this.hasDefault = hasDefault;
+    public void setHasDefault(boolean hasDefault) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue( Object value ) {
-        this.value = value;
+    public void setValue(Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StringConverter getConverter() {
-        return converter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setConverter( StringConverter converter ) {
-        this.converter = converter;
+    public void setConverter(StringConverter converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object toObject( String input ) {
-        return converter.apply( input );
+    public Object toObject(String input) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEnhancedDescription() {
-        return description + ( isOptional() ? " (optional)" : "" );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

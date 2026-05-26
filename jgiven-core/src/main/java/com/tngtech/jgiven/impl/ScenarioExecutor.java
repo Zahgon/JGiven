@@ -4,7 +4,6 @@ import static com.google.common.collect.Lists.newArrayList;
 import static com.google.common.collect.Lists.reverse;
 import static com.tngtech.jgiven.impl.ScenarioExecutor.State.FINISHED;
 import static com.tngtech.jgiven.impl.ScenarioExecutor.State.STARTED;
-
 import com.tngtech.jgiven.CurrentScenario;
 import com.tngtech.jgiven.CurrentStep;
 import com.tngtech.jgiven.annotation.Pending;
@@ -39,16 +38,18 @@ import org.slf4j.LoggerFactory;
  * Main class of JGiven for executing scenarios.
  */
 public class ScenarioExecutor {
+
     private static final Logger log = LoggerFactory.getLogger(ScenarioExecutor.class);
 
     enum State {
-        INIT,
-        STARTED,
-        FINISHED
+
+        INIT, STARTED, FINISHED
     }
 
     private Object currentTopLevelStage;
+
     private State state = State.INIT;
+
     private boolean beforeScenarioMethodsExecuted;
 
     /**
@@ -62,11 +63,14 @@ public class ScenarioExecutor {
     private final List<Object> scenarioRules = new ArrayList<>();
 
     private final ValueInjector injector = new ValueInjector();
+
     private StageCreator stageCreator = createStageCreator(new ByteBuddyStageClassCreator());
+
     private ScenarioListener listener = new NoOpScenarioListener();
+
     protected final StageTransitionHandler stageTransitionHandler = new StageTransitionHandlerImpl();
-    protected final StepInterceptorImpl methodInterceptor =
-        new StepInterceptorImpl(this, listener, stageTransitionHandler);
+
+    protected final StepInterceptorImpl methodInterceptor = new StepInterceptorImpl(this, listener, stageTransitionHandler);
 
     /**
      * Set if an exception was thrown during the execution of the scenario and
@@ -108,22 +112,22 @@ public class ScenarioExecutor {
 
         @Override
         public void addAttachment(Attachment attachment) {
-            listener.attachmentAdded(attachment);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setExtendedDescription(String extendedDescription) {
-            listener.extendedDescriptionUpdated(extendedDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setName(String name) {
-            listener.stepNameUpdated(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setComment(String comment) {
-            listener.stepCommentUpdated(comment);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -131,100 +135,30 @@ public class ScenarioExecutor {
 
         @Override
         public void addTag(Class<? extends Annotation> annotationClass, String... values) {
-            listener.tagAdded(annotationClass, values);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     class StageTransitionHandlerImpl implements StageTransitionHandler {
 
         @Override
         public void enterStage(Object parentStage, Object childStage) throws Throwable {
-            if (parentStage == childStage || currentTopLevelStage == childStage) { // NOSONAR: reference comparison OK
-                return;
-            }
-
-            // if currentStage == null, this means that no stage at
-            // all has been executed, thus we call all beforeScenarioMethods
-            if (currentTopLevelStage == null) {
-                ensureBeforeScenarioMethodsAreExecuted();
-            } else {
-                // in case parentStage == null, this is the first top-level
-                // call on this stage, thus we have to call the afterStage methods
-                // from the current top level stage
-                if (parentStage == null) {
-                    executeAfterStageMethods(currentTopLevelStage);
-                    readScenarioState(currentTopLevelStage);
-                } else {
-                    // as the parent stage is not null, we have a true child call
-                    // thus we have to read the state from the parent stage
-                    readScenarioState(parentStage);
-
-                    // if there has been a child stage that was executed before
-                    // and the new child stage is different, we have to execute
-                    // the after stage methods of the previous child stage
-                    StageState stageState = getStageState(parentStage);
-                    if (stageState.currentChildStage != null && stageState.currentChildStage != childStage
-                        && !afterStageMethodsCalled(stageState.currentChildStage)) {
-                        updateScenarioState(stageState.currentChildStage);
-                        executeAfterStageMethods(stageState.currentChildStage);
-                        readScenarioState(stageState.currentChildStage);
-                    }
-
-                    stageState.currentChildStage = childStage;
-                }
-            }
-
-            updateScenarioState(childStage);
-            executeBeforeStageMethods(childStage);
-            if (parentStage == null) {
-                currentTopLevelStage = childStage;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void leaveStage(Object parentStage, Object childStage) throws Throwable {
-            if (parentStage == childStage || parentStage == null) {
-                return;
-            }
-
-            readScenarioState(childStage);
-
-            // in case we leave a child stage that itself had a child stage
-            // we have to execute the after stage method of that transitive child
-            StageState childState = getStageState(childStage);
-            if (childState.currentChildStage != null) {
-                updateScenarioState(childState.currentChildStage);
-                if (!getStageState(childState.currentChildStage).allAfterStageMethodsHaveBeenExecuted()) {
-                    executeAfterStageMethods(childState.currentChildStage);
-                    readScenarioState(childState.currentChildStage);
-                    updateScenarioState(childStage);
-                }
-                childState.currentChildStage = null;
-            }
-
-            updateScenarioState(parentStage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     @SuppressWarnings("unchecked")
     <T> T addStage(Class<T> stageClass) {
-        if (stages.containsKey(stageClass)) {
-            return (T) stages.get(stageClass).instance;
-        }
-
-        T result = stageCreator.createStage(stageClass, methodInterceptor);
-        methodInterceptor.enableMethodInterception(true);
-
-        stages.put(stageClass, new StageState(result, methodInterceptor));
-        gatherRules(result);
-        injectStages(result);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIntroWord(String word) {
-        listener.introWordAdded(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -237,7 +171,6 @@ public class ScenarioExecutor {
                 throw new RuntimeException("Error while reading field " + field, e);
             }
         }
-
     }
 
     private <T> void updateScenarioState(T t) {
@@ -257,15 +190,8 @@ public class ScenarioExecutor {
     //TODO: nicer stage search?
     // What may happen if there is a common superclass to two distinct implementations? Is that even possible?
     StageState getStageState(Object stage) {
-        Class<?> stageClass = stage.getClass();
-        StageState stageState = stages.get(stageClass);
-        while (stageState == null && stageClass != stageClass.getSuperclass()) {
-            stageState = stages.get(stageClass);
-            stageClass = stageClass.getSuperclass();
-        }
-        return stageState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void ensureBeforeScenarioMethodsAreExecuted() throws Throwable {
         if (state != State.INIT) {
@@ -273,14 +199,11 @@ public class ScenarioExecutor {
         }
         state = STARTED;
         methodInterceptor.enableMethodInterception(false);
-
         try {
             for (Object rule : scenarioRules) {
                 invokeRuleMethod(rule, "before");
             }
-
             beforeScenarioMethodsExecuted = true;
-
             for (StageState stage : stages.values()) {
                 executeBeforeScenarioMethods(stage.instance);
             }
@@ -289,7 +212,6 @@ public class ScenarioExecutor {
             finished();
             throw e;
         }
-
         methodInterceptor.enableMethodInterception(true);
     }
 
@@ -297,13 +219,11 @@ public class ScenarioExecutor {
         if (!executeLifeCycleMethods) {
             return;
         }
-
         Optional<Method> optionalMethod = ReflectionUtil.findMethodTransitively(rule.getClass(), methodName);
         if (!optionalMethod.isPresent()) {
             log.debug("Class {} has no {} method, but was used as ScenarioRule!", rule.getClass(), methodName);
             return;
         }
-
         try {
             ReflectionUtil.invokeMethod(rule, optionalMethod.get(), " of rule class " + rule.getClass().getName());
         } catch (JGivenUserException e) {
@@ -328,40 +248,22 @@ public class ScenarioExecutor {
     }
 
     public void readScenarioState(Object object) {
-        injector.readValues(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Used for DI frameworks to inject values into stages.
      */
     public void wireSteps(CanWire canWire) {
-        for (StageState steps : stages.values()) {
-            canWire.wire(steps.instance);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Has to be called when the scenario is finished in order to execute after methods.
      */
     public void finished() throws Throwable {
-        if (state == FINISHED) {
-            return;
-        }
-
-        State previousState = state;
-
-        state = FINISHED;
-        methodInterceptor.enableMethodInterception(false);
-
-        try {
-            if (previousState == STARTED) {
-                callFinishLifeCycleMethods();
-            }
-        } finally {
-            listener.scenarioFinished();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void callFinishLifeCycleMethods() throws Throwable {
         Throwable firstThrownException = failedException;
@@ -373,7 +275,6 @@ public class ScenarioExecutor {
             } catch (Exception e) {
                 firstThrownException = logAndGetFirstException(firstThrownException, e);
             }
-
             for (StageState stage : reverse(newArrayList(stages.values()))) {
                 try {
                     executeAfterScenarioMethods(stage.instance);
@@ -382,7 +283,6 @@ public class ScenarioExecutor {
                 }
             }
         }
-
         for (Object rule : reverse(scenarioRules)) {
             try {
                 invokeRuleMethod(rule, "after");
@@ -390,13 +290,10 @@ public class ScenarioExecutor {
                 firstThrownException = logAndGetFirstException(firstThrownException, e);
             }
         }
-
         failedException = firstThrownException;
-
         if (!suppressExceptions && failedException != null) {
             throw failedException;
         }
-
         if (failIfPass && failedException == null) {
             throw new FailIfPassedException();
         }
@@ -412,59 +309,42 @@ public class ScenarioExecutor {
      */
     @SuppressWarnings("unchecked")
     public void injectStages(Object stage) {
-        for (Field field : FieldCache.get(stage.getClass()).getFieldsWithAnnotation(ScenarioStage.class)) {
-            Object steps = addStage(field.getType());
-            ReflectionUtil.setField(field, stage, steps, ", annotated with @ScenarioStage");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasFailed() {
-        return failedException != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasAborted() {
-        return abortedException!= null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getFailedException() {
-        return failedException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFailedException(Exception e) {
-        failedException = e;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Throwable getAbortedException() {
-        return abortedException;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAbortedException(Exception e) {
-        abortedException= e;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Handle ocurred exception and continue.
      */
     public void failed(Throwable e) {
-        if (hasFailed()) {
-            log.error(e.getMessage(), e);
-        } else {
-            if (!failIfPass) {
-                listener.scenarioFailed(e);
-            }
-            methodInterceptor.disableMethodExecution();
-            failedException = e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void aborted(Throwable e) {
-        if (hasAborted()){
-            log.error(e.getMessage(), e);
-        }else {
-            listener.scenarioAborted(e);
-            methodInterceptor.disableMethodExecution();
-            abortedException = e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -473,7 +353,7 @@ public class ScenarioExecutor {
      * @param description the description of the scenario
      */
     public void startScenario(String description) {
-        listener.scenarioStarted(description);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -484,30 +364,7 @@ public class ScenarioExecutor {
      * @param arguments the test arguments with their parameter names
      */
     public void startScenario(Class<?> testClass, Method method, List<NamedArgument> arguments) {
-        listener.scenarioStarted(testClass, method, arguments);
-
-        if (Config.config().dryRun()) {
-            methodInterceptor.setDefaultInvocationMode(InvocationMode.PENDING);
-            methodInterceptor.disableMethodExecution();
-            executeLifeCycleMethods = false;
-            suppressExceptions = true;
-        } else {
-            Pending annotation = extractPendingAnnotation(method);
-            if (annotation == null) {
-                methodInterceptor.setSuppressExceptions(suppressStepExceptions);
-            } else {
-                if (annotation.failIfPass()) {
-                    failIfPass();
-                } else {
-                    methodInterceptor.setDefaultInvocationMode(InvocationMode.PENDING);
-                    if (!annotation.executeSteps()) {
-                        methodInterceptor.disableMethodExecution();
-                        executeLifeCycleMethods = false;
-                    }
-                }
-                suppressExceptions = true;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Pending extractPendingAnnotation(Method method) {
@@ -521,32 +378,31 @@ public class ScenarioExecutor {
     }
 
     public void setListener(ScenarioListener listener) {
-        this.listener = listener;
-        methodInterceptor.setScenarioListener(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void failIfPass() {
-        failIfPass = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuppressStepExceptions(boolean suppressStepExceptions) {
-        this.suppressStepExceptions = suppressStepExceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSuppressExceptions(boolean suppressExceptions) {
-        this.suppressExceptions = suppressExceptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addSection(String sectionTitle) {
-        listener.sectionAdded(sectionTitle);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStageCreator(StageCreator stageCreator) {
-        this.stageCreator = stageCreator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStageClassCreator(StageClassCreator stageClassCreator) {
-        this.stageCreator = createStageCreator(stageClassCreator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StageCreator createStageCreator(StageClassCreator stageClassCreator) {
@@ -554,14 +410,14 @@ public class ScenarioExecutor {
     }
 
     private static class StageState extends StageLifecycleManager {
+
         final Object instance;
+
         Object currentChildStage;
 
         private StageState(Object instance, StepInterceptorImpl methodInterceptor) {
             super(instance, methodInterceptor);
             this.instance = instance;
         }
-
     }
-
 }

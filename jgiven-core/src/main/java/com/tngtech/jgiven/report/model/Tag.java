@@ -3,7 +3,6 @@ package com.tngtech.jgiven.report.model;
 import com.google.common.base.Joiner;
 import com.google.common.base.Objects;
 import com.google.common.collect.Lists;
-
 import java.util.Collections;
 import java.util.List;
 
@@ -11,6 +10,7 @@ import java.util.List;
  * A tag represents a Java annotation of a scenario-test.
  */
 public class Tag {
+
     /**
      * The full type of the annotation of the tag
      */
@@ -45,7 +45,7 @@ public class Tag {
     private Boolean prependType;
 
     /**
-     * An optional color that is used in reports 
+     * An optional color that is used in reports
      */
     private String color;
 
@@ -56,7 +56,7 @@ public class Tag {
     private String cssClass;
 
     /**
-     * An optional style used in the HTML report. 
+     * An optional style used in the HTML report.
      * Can be {@code null}.
      */
     private String style;
@@ -80,158 +80,122 @@ public class Tag {
      */
     private Boolean hideInNav;
 
-    public Tag( String fullType ) {
+    public Tag(String fullType) {
         this.fullType = fullType;
     }
 
-    public Tag( String fullType, Object value ) {
-        this( fullType );
+    public Tag(String fullType, Object value) {
+        this(fullType);
         this.value = value;
     }
 
-    public Tag( String fullType, String name, Object value ) {
-        this( fullType, value );
+    public Tag(String fullType, String name, Object value) {
+        this(fullType, value);
         this.name = name;
     }
 
     public String getName() {
-        if( name == null ) {
-            return type;
-        }
-
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPrependType() {
-        return prependType == null ? false : true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDescription( String description ) {
-        this.description = description;
+    public void setDescription(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setColor( String color ) {
-        this.color = color;
+    public void setColor(String color) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getColor() {
-        return color;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setCssClass( String cssClass ) {
-        this.cssClass = cssClass;
+    public void setCssClass(String cssClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCssClass() {
-        return cssClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCssClassOrDefault() {
-        return cssClass == null ? "tag-" + getName() : cssClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setStyle( String style ) {
-        this.style = style;
+    public void setStyle(String style) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStyle() {
-        return style;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setType( String type ) {
-        this.type = type;
+    public void setType(String type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHref() {
-        return href;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setHref( String href ) {
-        this.href = href;
+    public void setHref(String href) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings( "unchecked" )
+    @SuppressWarnings("unchecked")
     public List<String> getValues() {
-        if( value == null ) {
-            return Collections.emptyList();
-        }
-        if( value instanceof String ) {
-            return Lists.newArrayList( (String) value );
-        }
-        return (List<String>) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue( List<String> values ) {
-        this.value = values;
+    public void setValue(List<String> values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue( String value ) {
-        this.value = value;
+    public void setValue(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Tag setPrependType( boolean prependType ) {
-        this.prependType = prependType ? true : null;
-        return this;
+    public Tag setPrependType(boolean prependType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setShowInNavigation( boolean show ) {
-        this.hideInNav = show ? null : true;
+    public void setShowInNavigation(boolean show) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        if( value != null ) {
-            String valueString = getValueString();
-            if( isPrependType() ) {
-                return getName() + "-" + valueString;
-            }
-            return valueString;
-        }
-        return getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValueString() {
-        if( value == null ) {
-            return null;
-        }
-        return Joiner.on( ", " ).join( getValues() );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toIdString() {
-        if( value != null ) {
-            return fullType + "-" + getValueString();
-        }
-        return fullType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode( getFullType(), getName(), value );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals( Object obj ) {
-        if( this == obj ) {
-            return true;
-        }
-        if( obj == null ) {
-            return false;
-        }
-        if( getClass() != obj.getClass() ) {
-            return false;
-        }
-        Tag other = (Tag) obj;
-        return Objects.equal( getFullType(), other.getFullType() )
-                && Objects.equal( getName(), other.getName() )
-                && Objects.equal( value, other.value );
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -241,53 +205,34 @@ public class Tag {
      * @return a string representation without special characters
      */
     public String toEscapedString() {
-        List<String> parts = Lists.newArrayList( getName() );
-        parts.addAll( getValues() );
-        String escapedString = escape( Joiner.on( '-' ).join( parts ) );
-        return escapedString.substring( 0, Math.min( escapedString.length(), 255 ) );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static String escape( String string ) {
-        return string.replaceAll( "[^\\p{Alnum}-]", "_" );
+    static String escape(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setName( String name ) {
-        this.name = name;
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFullType() {
-        return fullType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getShownInNavigation() {
-        return hideInNav == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getTags() {
-        if( tags == null ) {
-            return Collections.emptyList();
-        }
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setTags( List<String> tags ) {
-        if( tags != null && !tags.isEmpty() ) {
-            this.tags = tags;
-        }
+    public void setTags(List<String> tags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Tag copy() {
-        Tag tag = new Tag( fullType, name, value );
-        tag.type = this.type;
-        tag.cssClass = this.cssClass;
-        tag.color = this.color;
-        tag.style = this.style;
-        tag.description = this.description;
-        tag.prependType = this.prependType;
-        tag.tags = this.tags;
-        tag.href = this.href;
-        tag.hideInNav = this.hideInNav;
-        return tag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

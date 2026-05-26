@@ -5,16 +5,18 @@ import com.tngtech.jgiven.exception.JGivenWrongUsageException;
 import com.tngtech.jgiven.impl.params.DefaultAsProvider;
 import java.lang.annotation.Annotation;
 import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.tngtech.jgiven.format.Formatter;
 import com.tngtech.jgiven.impl.format.FormatterCache;
 
 public abstract class AbstractJGivenConfiguration implements FormatterConfiguration {
+
     private final Map<Class<? extends Annotation>, TagConfiguration> tagConfigurations = Maps.newHashMap();
+
     private final FormatterCache formatterCache = new FormatterCache();
 
     private AsProvider asProvider = new DefaultAsProvider();
+
     private String testClassSuffixRegEx = "Tests?";
 
     /**
@@ -26,16 +28,14 @@ public abstract class AbstractJGivenConfiguration implements FormatterConfigurat
      * @param tagAnnotation the tag to be configured
      * @return a configuration builder for configuring the tag
      */
-    public final TagConfiguration.Builder configureTag( Class<? extends Annotation> tagAnnotation ) {
-        TagConfiguration configuration = new TagConfiguration( tagAnnotation );
-        tagConfigurations.put( tagAnnotation, configuration );
-        return new TagConfiguration.Builder( configuration );
+    public final TagConfiguration.Builder configureTag(Class<? extends Annotation> tagAnnotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void configure();
 
-    public TagConfiguration getTagConfiguration( Class<? extends Annotation> annotationType ) {
-        return tagConfigurations.get( annotationType );
+    public TagConfiguration getTagConfiguration(Class<? extends Annotation> annotationType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,15 +71,15 @@ public abstract class AbstractJGivenConfiguration implements FormatterConfigurat
      * When formatting a String,<br>
      * Then either {@code formatterA} or {@code formatterB} will be taken non-deterministically.
      * <p>
-     * The order in which the formatter are defined, does not make a difference.    
-     * <p>    
+     * The order in which the formatter are defined, does not make a difference.
+     * <p>
      * Note that the formatter can still be overridden by using a formatting annotation.
      *
      * @param typeToBeFormatted the type for which the formatter should be defined
      * @param formatter the formatter to format instances of that type
      */
-    public <T> void setFormatter( Class<T> typeToBeFormatted, Formatter<T> formatter ) {
-        formatterCache.setFormatter( typeToBeFormatted, formatter );
+    public <T> void setFormatter(Class<T> typeToBeFormatted, Formatter<T> formatter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,17 +89,17 @@ public abstract class AbstractJGivenConfiguration implements FormatterConfigurat
      *
      * @param suffixRegEx a regular expression that match the suffix
      */
-    public void setTestClassSuffixRegEx( String suffixRegEx ) {
-        testClassSuffixRegEx = suffixRegEx;
+    public void setTestClassSuffixRegEx(String suffixRegEx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Formatter<?> getFormatter( final Class<?> typeToBeFormatted ) {
-        return formatterCache.getFormatter( typeToBeFormatted );
+    public Formatter<?> getFormatter(final Class<?> typeToBeFormatted) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTestClassSuffixRegEx() {
-        return testClassSuffixRegEx;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,13 +108,10 @@ public abstract class AbstractJGivenConfiguration implements FormatterConfigurat
      * @see com.tngtech.jgiven.annotation.As
      */
     public void setAsProvider(AsProvider asProvider) {
-        if (asProvider == null) {
-            throw new JGivenWrongUsageException("A custom AsProvider must not be set to null");
-        }
-        this.asProvider = asProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AsProvider getAsProvider() {
-        return asProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

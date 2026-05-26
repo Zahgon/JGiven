@@ -1,14 +1,12 @@
 package com.tngtech.jgiven.annotation;
 
 import static com.tngtech.jgiven.annotation.Table.HeaderType.HORIZONTAL;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-
 import com.tngtech.jgiven.format.table.DefaultRowFormatterFactory;
 import com.tngtech.jgiven.format.table.DefaultTableFormatter;
 import com.tngtech.jgiven.format.table.RowFormatterFactory;
@@ -89,16 +87,16 @@ import com.tngtech.jgiven.impl.util.AnnotationUtil;
  *          | Espresso   | 2.0          |
  *          | Cappuccino | 2.5          |
  *
- *
  * }
  * </pre>
  *
  * @since 0.6.1
  */
 @Documented
-@Retention( RetentionPolicy.RUNTIME )
-@Target( { ElementType.PARAMETER, ElementType.ANNOTATION_TYPE } )
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ ElementType.PARAMETER, ElementType.ANNOTATION_TYPE })
 public @interface Table {
+
     /**
      * Specifies the header type of the table. Default is {@code HORIZONTAL}.
      * <p>
@@ -223,7 +221,7 @@ public @interface Table {
      * Specifies which fields should be excluded in the report.
      * <p>
      * If {@link #includeFields()} is set, then this attribute has no effect
-     * 
+     *
      * <p>
      * Makes only sense when supplying a list of POJOs or a single POJO.
      */
@@ -231,7 +229,7 @@ public @interface Table {
 
     /**
      * Specifies which fields should be included in the report.
-     * 
+     *
      * All fields not in this list will be excluded.
      * <p>
      * Makes only sense when supplying a list of POJOs or a single POJO.
@@ -248,7 +246,7 @@ public @interface Table {
      * default behavior of taking the field names as table headers.
      *
      * <h2>Example</h2> Given the following table argument:
-     * 
+     *
      * <pre>
      * {@code new Object[][] {
      *     { "a1", "a2", "a3" },
@@ -272,7 +270,7 @@ public @interface Table {
      *     | b1 | b2 | b3 |
      *     | c1 | c2 | c3 |
      * </pre>
-     * 
+     *
      * @since 0.7.1
      */
     String[] columnTitles() default {};
@@ -280,7 +278,7 @@ public @interface Table {
     /**
      * Whether or not columns with only {@code null} values are shown or not.
      * Default is to not show them.
-     * 
+     *
      * @since 0.7.1
      */
     boolean includeNullColumns() default false;
@@ -291,7 +289,7 @@ public @interface Table {
      * <p>
      * If the table has a horizontal header, the generated column has header
      * '#'. To use a different header use {@link #numberedRowsHeader}.
-     * 
+     *
      * @since 0.8.2
      */
     boolean numberedRows() default false;
@@ -332,32 +330,30 @@ public @interface Table {
     String numberedColumnsHeader() default AnnotationUtil.ABSENT;
 
     public enum HeaderType {
+
         /**
          * The table has no header
          */
         NONE,
-
         /**
          * Treat the first row as a header
          */
         HORIZONTAL,
-
         /**
          * Treat the first column as a header
          */
         VERTICAL,
-
         /**
          * Treat both, the first row and the first column as headers
          */
         BOTH;
 
         public boolean isHorizontal() {
-            return this == HORIZONTAL || this == BOTH;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean isVertical() {
-            return this == VERTICAL || this == BOTH;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -377,22 +373,22 @@ public @interface Table {
      * {@link com.tngtech.jgiven.annotation.Table.ObjectFormatting#PLAIN}
      * formatter when there is an additional formatting annotation besides the
      * {@code @Table} annotation.
-     * 
+     *
      * @since 0.10.0
      */
     ObjectFormatting objectFormatting() default ObjectFormatting.FIELDS;
 
     /**
      * Possible choices for the {@link #objectFormatting()} attribute.
-     * 
+     *
      * @since 0.10.0
      */
     public enum ObjectFormatting {
+
         /**
          * Each field of the object becomes a column in the table
          */
         FIELDS,
-
         /**
          * There is only one column and the values are created by formatting
          * each Object using the standard JGiven formatting.
@@ -420,7 +416,6 @@ public @interface Table {
      * The {@link NamedFormat} defined in this set will be used when formatting
      * POJOs fields.<br>
      * </p>
-     *
      */
     Class<? extends Annotation> fieldsFormatSetAnnotation() default Annotation.class;
 

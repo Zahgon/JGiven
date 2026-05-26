@@ -3,7 +3,6 @@ package com.tngtech.jgiven.report.model;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
@@ -13,76 +12,63 @@ import com.google.common.collect.Maps;
 public class CompleteReportModel {
 
     protected final List<ReportModelFile> models = Lists.newArrayList();
+
     protected final Map<Tag, List<ScenarioModel>> tagMap = Maps.newHashMap();
+
     protected final Map<ReportModelFile, ReportStatistics> statisticsMap = Maps.newHashMap();
+
     protected ReportStatistics totalStatistics = new ReportStatistics();
+
     protected final List<ScenarioModel> failedScenarios = Lists.newArrayList();
+
     protected final List<ScenarioModel> pendingScenarios = Lists.newArrayList();
+
     protected final List<ScenarioModel> allScenarios = Lists.newArrayList();
+
     protected final Map<String, Tag> tagIdMap = Maps.newLinkedHashMap();
 
-    public void addModelFile( ReportModelFile modelFile ) {
-        ReportModel model = modelFile.model();
-
-        for( ScenarioModel scenario : model.getScenarios() ) {
-            for( String tagId : scenario.getTagIds() ) {
-                Tag tag = model.getTagWithId( tagId );
-                addToMap( tag, scenario );
-            }
-        }
-
-        tagIdMap.putAll( model.getTagMap() );
-        ReportStatistics statistics = new StatisticsCalculator().getStatistics( model );
-
-        statisticsMap.put( modelFile, statistics );
-
-        totalStatistics = totalStatistics.add( statistics );
-
-        models.add( modelFile );
-        failedScenarios.addAll( model.getFailedScenarios() );
-        pendingScenarios.addAll( model.getPendingScenarios() );
-        allScenarios.addAll( model.getScenarios() );
-
+    public void addModelFile(ReportModelFile modelFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void addToMap( Tag tag, ScenarioModel scenario ) {
+    private void addToMap(Tag tag, ScenarioModel scenario) {
         List<ScenarioModel> list = tagMap.computeIfAbsent(tag, k -> Lists.newArrayList());
         list.add(scenario);
     }
 
     public List<ScenarioModel> getFailedScenarios() {
-        return failedScenarios;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getPendingScenarios() {
-        return pendingScenarios;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getAllScenarios() {
-        return allScenarios;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReportStatistics getTotalStatistics() {
-        return totalStatistics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ReportStatistics getStatistics( ReportModelFile reportModelFile ) {
-        return statisticsMap.get( reportModelFile );
+    public ReportStatistics getStatistics(ReportModelFile reportModelFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<Tag> getAllTags() {
-        return tagMap.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public List<ScenarioModel> getScenariosByTag( Tag tag ) {
-        return tagMap.get( tag );
+    public List<ScenarioModel> getScenariosByTag(Tag tag) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ReportModelFile> getAllReportModels() {
-        return models;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Tag> getTagIdMap() {
-        return tagIdMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

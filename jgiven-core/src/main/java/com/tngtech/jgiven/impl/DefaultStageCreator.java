@@ -11,23 +11,13 @@ public class DefaultStageCreator implements StageCreator {
         this.stageClassCreator = stageClassCreator;
     }
 
-    @SuppressWarnings( "unchecked" )
+    @SuppressWarnings("unchecked")
     @Override
-    public <T> T createStage( Class<T> stageClass, StepInterceptor stepInterceptor ) {
-        try {
-            Class<? extends T> stageSubClass = stageClassCreator.createStageClass(stageClass);
-            T result = stageSubClass.getConstructor().newInstance();
-            setStepInterceptor( result, stepInterceptor);
-            return result;
-        } catch( Error e ) {
-            throw e;
-        } catch( Exception e ) {
-            throw new RuntimeException( "Error while trying to create an instance of class " + stageClass, e );
-        }
+    public <T> T createStage(Class<T> stageClass, StepInterceptor stepInterceptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected <T> void setStepInterceptor(T result, StepInterceptor stepInterceptor) {
-        ((StageInterceptorInternal) result).__jgiven_setStepInterceptor(stepInterceptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

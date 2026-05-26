@@ -5,7 +5,6 @@ import com.tngtech.jgiven.annotation.AsProvider;
 import com.tngtech.jgiven.config.AbstractJGivenConfiguration;
 import com.tngtech.jgiven.config.ConfigurationUtil;
 import com.tngtech.jgiven.impl.util.WordUtil;
-
 import java.lang.reflect.Method;
 
 /**
@@ -20,24 +19,12 @@ public class DefaultAsProvider implements AsProvider {
      * Otherwise, this transforms the method name into a readable sentence and returns it.
      */
     @Override
-    public String as( As annotation, Method method ) {
-        if( annotation != null && annotationHasExplicitValue( annotation ) ) {
-            return annotation.value();
-        }
-
-        return methodNameToReadableText( method.getName() );
+    public String as(As annotation, Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    String methodNameToReadableText( String methodName ) {
-        if( methodName.contains( "_" ) ) {
-            return WordUtil.fromSnakeCase( methodName );
-        }
-
-        if (WordUtil.isAllUpperCase(methodName)) {
-            return methodName;
-        }
-
-        return WordUtil.camelCaseToReadableText( methodName );
+    String methodNameToReadableText(String methodName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,20 +32,11 @@ public class DefaultAsProvider implements AsProvider {
      * Otherwise, this transforms the class name into a readable sentence and returns it.
      */
     @Override
-    public String as( As annotation, Class<?> scenarioClass ) {
-        if( annotation != null && annotationHasExplicitValue( annotation ) ) {
-            return annotation.value();
-        }
-
-        AbstractJGivenConfiguration configuration = ConfigurationUtil.getConfiguration( scenarioClass );
-        String regEx = configuration.getTestClassSuffixRegEx();
-        String classNameWithoutSuffix = scenarioClass.getSimpleName().replaceAll( regEx + "$", "" );
-
-        return WordUtil.splitCamelCaseToReadableText( classNameWithoutSuffix );
+    public String as(As annotation, Class<?> scenarioClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private boolean annotationHasExplicitValue( As annotation ) {
-        return !As.NO_VALUE.equals( annotation.value() );
+    private boolean annotationHasExplicitValue(As annotation) {
+        return !As.NO_VALUE.equals(annotation.value());
     }
-
 }

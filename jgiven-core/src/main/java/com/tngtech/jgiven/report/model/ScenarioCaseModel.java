@@ -3,10 +3,10 @@ package com.tngtech.jgiven.report.model;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-
 import com.google.common.collect.Lists;
 
 public class ScenarioCaseModel {
+
     /**
      * The number of the case starting with 0
      */
@@ -61,122 +61,113 @@ public class ScenarioCaseModel {
      */
     private String description;
 
-    public void accept( ReportModelVisitor visitor ) {
-        visitor.visit( this );
-        visitStepsRecursively( visitor, getSteps(), 0 );
-        visitor.visitEnd( this );
+    public void accept(ReportModelVisitor visitor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void visitStepsRecursively( ReportModelVisitor visitor, List<StepModel> steps, int depth ) {
-        for( StepModel step : steps ) {
-            step.setDepth( depth );
-            step.accept( visitor );
-            if( !step.getNestedSteps().isEmpty() ) {
-                visitStepsRecursively( visitor, step.getNestedSteps(), depth + 1 );
+    private void visitStepsRecursively(ReportModelVisitor visitor, List<StepModel> steps, int depth) {
+        for (StepModel step : steps) {
+            step.setDepth(depth);
+            step.accept(visitor);
+            if (!step.getNestedSteps().isEmpty()) {
+                visitStepsRecursively(visitor, step.getNestedSteps(), depth + 1);
             }
         }
     }
 
-    public void addExplicitArguments( String... args ) {
-        explicitArguments.addAll( Arrays.asList( args ) );
+    public void addExplicitArguments(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setExplicitArguments( List<String> arguments ) {
-        explicitArguments.clear();
-        explicitArguments.addAll( arguments );
+    public void setExplicitArguments(List<String> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExplicitArguments() {
-        return Collections.unmodifiableList( explicitArguments );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addStep( StepModel stepModel ) {
-        steps.add( stepModel );
+    public void addStep(StepModel stepModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public StepModel getStep( int i ) {
-        return steps.get( i );
+    public StepModel getStep(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<StepModel> getSteps() {
-        return Collections.unmodifiableList( steps );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDurationInNanos( long durationInNanos ) {
-        this.durationInNanos = durationInNanos;
+    public void setDurationInNanos(long durationInNanos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDurationInNanos() {
-        return durationInNanos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionStatus getExecutionStatus() {
-        if (status == null) {
-            ExecutionStatusCalculator executionStatusCalculator = new ExecutionStatusCalculator();
-            this.accept(executionStatusCalculator);
-            status = executionStatusCalculator.executionStatus();
-        }
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addDerivedArguments( String... values ) {
-        this.derivedArguments.addAll( Arrays.asList( values ) );
+    public void addDerivedArguments(String... values) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDerivedArguments() {
-        return Collections.unmodifiableList( derivedArguments );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCaseNr() {
-        return caseNr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setCaseNr( int caseNr ) {
-        this.caseNr = caseNr;
+    public void setCaseNr(int caseNr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setSteps( List<StepModel> steps ) {
-        this.steps = steps;
+    public void setSteps(List<StepModel> steps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StepModel getFirstStep() {
-        return steps.get( 0 );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getStackTrace() {
-        return stackTrace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setStackTrace( List<String> stackTrace ) {
-        this.stackTrace = stackTrace;
+    public void setStackTrace(List<String> stackTrace) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getErrorMessage() {
-        return errorMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatus(ExecutionStatus status) {
-        this.status = status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setErrorMessage( String errorMessage ) {
-        this.errorMessage = errorMessage;
+    public void setErrorMessage(String errorMessage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDescription( String description ) {
-        this.description = description;
+    public void setDescription(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasDescription() {
-        return description != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDerivedArguments( List<String> derivedArguments ) {
-        this.derivedArguments.clear();
-        this.derivedArguments.addAll( derivedArguments );
+    public void setDerivedArguments(List<String> derivedArguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

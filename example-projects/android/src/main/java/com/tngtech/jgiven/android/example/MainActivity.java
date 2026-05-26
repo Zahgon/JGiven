@@ -11,17 +11,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        final Button button = (Button) findViewById(R.id.clickMeButton);
-        button.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                final TextView textView = (TextView) findViewById(R.id.hellowordtext);
-                textView.setText("JGiven Works!");
-            }
-        });
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

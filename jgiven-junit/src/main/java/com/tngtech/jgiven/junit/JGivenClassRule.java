@@ -2,7 +2,6 @@ package com.tngtech.jgiven.junit;
 
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
-
 import com.tngtech.jgiven.report.impl.CommonReportHelper;
 
 public class JGivenClassRule extends TestWatcher {
@@ -14,11 +13,11 @@ public class JGivenClassRule extends TestWatcher {
     }
 
     public CommonReportHelper getCommonReportHelper() {
-        return commonReportHelper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void finished( Description description ) {
-        commonReportHelper.finishReport( ScenarioModelHolder.getInstance().getAndRemoveReportModel( description.getTestClass() ) );
+    protected void finished(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

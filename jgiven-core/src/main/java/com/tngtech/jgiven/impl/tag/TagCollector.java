@@ -9,33 +9,29 @@ import java.util.function.Supplier;
 import java.util.stream.Collector;
 
 class TagCollector implements Collector<ResolvedTags.ResolvedTag, ResolvedTags, ResolvedTags> {
+
     @Override
     public Supplier<ResolvedTags> supplier() {
-        return ResolvedTags::new;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BiConsumer<ResolvedTags, ResolvedTags.ResolvedTag> accumulator() {
-        return (container, element) -> container.resolvedTags.add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BinaryOperator<ResolvedTags> combiner() {
-        return (one, other) -> {
-            one.resolvedTags.addAll(other.resolvedTags);
-            return one;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Function<ResolvedTags, ResolvedTags> finisher() {
-        return Function.identity();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<Characteristics> characteristics() {
-        Set<Characteristics> characteristics = new HashSet<>();
-        characteristics.add(Characteristics.IDENTITY_FINISH);
-        return characteristics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

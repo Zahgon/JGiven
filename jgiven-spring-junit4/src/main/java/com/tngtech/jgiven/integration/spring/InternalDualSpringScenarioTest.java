@@ -18,8 +18,7 @@ import org.springframework.test.context.junit4.rules.SpringMethodRule;
  *
  * @since 0.13.0
  */
-public abstract class InternalDualSpringScenarioTest<GIVEN_WHEN, THEN> extends
-    DualScenarioTestBase<GIVEN_WHEN, THEN> implements BeanFactoryAware {
+public abstract class InternalDualSpringScenarioTest<GIVEN_WHEN, THEN> extends DualScenarioTestBase<GIVEN_WHEN, THEN> implements BeanFactoryAware {
 
     @ClassRule
     public static final SpringClassRule springClassRule = new SpringClassRule();
@@ -31,6 +30,6 @@ public abstract class InternalDualSpringScenarioTest<GIVEN_WHEN, THEN> extends
     }
 
     public void setBeanFactory(BeanFactory beanFactory) {
-        this.getScenario().setStageCreator(beanFactory.getBean( SpringStageCreator.class ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

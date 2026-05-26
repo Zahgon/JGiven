@@ -2,7 +2,6 @@ package com.tngtech.jgiven.impl;
 
 import com.google.common.collect.ImmutableList;
 import com.tngtech.jgiven.report.model.Word;
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
@@ -14,41 +13,30 @@ class SentenceBuilder {
     private boolean joinNextWord;
 
     boolean hasWords() {
-        return !words.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void clear() {
-        words.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     List<Word> getWords() {
-        return ImmutableList.copyOf( words );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    void addIntroWord( String value ) {
-        words.removeIf( Word::isIntroWord );
-        words.addFirst( new Word( value, true ) );
+    void addIntroWord(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    void addWord( Word word ) {
-        addWord( word, false, false );
+    void addWord(Word word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    void addWord( String value, boolean joinToPreviousWord, boolean joinToNextWord ) {
-        addWord( new Word( value ), joinToPreviousWord, joinToNextWord );
+    void addWord(String value, boolean joinToPreviousWord, boolean joinToNextWord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    void addWord( Word word, boolean joinToPreviousWord, boolean joinToNextWord ) {
-        if ( hasWords() && joinNextWord ) {
-            word.addPrefix( words.removeLast().getFormattedValue() );
-            words.add( word );
-        } else if ( hasWords() && joinToPreviousWord ) {
-            words.getLast().addSuffix( word.getFormattedValue() );
-        } else {
-            words.add( word );
-        }
-
-        joinNextWord = joinToNextWord;
+    void addWord(Word word, boolean joinToPreviousWord, boolean joinToNextWord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

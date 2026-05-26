@@ -6,7 +6,6 @@ import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.test.context.junit4.rules.SpringClassRule;
 import org.springframework.test.context.junit4.rules.SpringMethodRule;
-
 import com.tngtech.jgiven.base.SimpleScenarioTestBase;
 
 /**
@@ -30,6 +29,6 @@ public abstract class InternalSimpleSpringScenarioTest<STAGE> extends SimpleScen
     }
 
     public void setBeanFactory(BeanFactory beanFactory) {
-        this.getScenario().setStageCreator(beanFactory.getBean( SpringStageCreator.class ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

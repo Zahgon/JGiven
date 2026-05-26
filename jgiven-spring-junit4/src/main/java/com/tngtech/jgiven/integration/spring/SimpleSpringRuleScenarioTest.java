@@ -20,10 +20,10 @@ public class SimpleSpringRuleScenarioTest<STEPS> extends InternalSimpleSpringSce
     public static final JGivenClassRule writerRule = new JGivenClassRule();
 
     @Rule
-    public final JGivenMethodRule scenarioRule = new JGivenMethodRule( createScenario() );
+    public final JGivenMethodRule scenarioRule = new JGivenMethodRule(createScenario());
 
     @Override
     public Scenario<STEPS, STEPS, STEPS> getScenario() {
-        return (Scenario<STEPS, STEPS, STEPS>) scenarioRule.getScenario();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class ReportModel {
+
     /**
      * Full qualified name of the test class.
      */
@@ -37,13 +38,7 @@ public class ReportModel {
     private Map<String, Tag> tagMap = Maps.newLinkedHashMap();
 
     public void accept(ReportModelVisitor visitor) {
-        visitor.visit(this);
-        List<ScenarioModel> sorted = sortByDescription();
-        for (ScenarioModel m : sorted) {
-            m.accept(visitor);
-        }
-        visitor.visitEnd(this);
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<ScenarioModel> sortByDescription() {
@@ -53,24 +48,19 @@ public class ReportModel {
     }
 
     public ScenarioModel getLastScenarioModel() {
-        return getScenarios().get(getScenarios().size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ScenarioModel> findScenarioModel(String scenarioDescription) {
-        for (ScenarioModel model : getScenarios()) {
-            if (model.getDescription().equals(scenarioDescription)) {
-                return Optional.of(model);
-            }
-        }
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StepModel getFirstStepModelOfLastScenario() {
-        return getLastScenarioModel().getCase(0).getStep(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addScenarioModel(ScenarioModel currentScenarioModel) {
-        scenarios.add(copyModelToKeepOriginalIsolatedInItsThread(currentScenarioModel));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ScenarioModel copyModelToKeepOriginalIsolatedInItsThread(ScenarioModel currentScenarioModel) {
@@ -78,117 +68,82 @@ public class ReportModel {
     }
 
     public String getSimpleClassName() {
-        return Iterables.getLast(Splitter.on('.').split(getClassName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClassName(String className) {
-        this.className = className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getScenarios() {
-        return scenarios;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScenarios(List<ScenarioModel> scenarios) {
-        this.scenarios = scenarios;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPackageName() {
-        int index = this.className.lastIndexOf('.');
-        if (index == -1) {
-            return "";
-        }
-        return this.className.substring(0, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getFailedScenarios() {
-        return getScenariosWithStatus(ExecutionStatus.FAILED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getPendingScenarios() {
-        return getScenariosWithStatus(ExecutionStatus.SCENARIO_PENDING, ExecutionStatus.SOME_STEPS_PENDING);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioModel> getScenariosWithStatus(ExecutionStatus first, ExecutionStatus... rest) {
-        EnumSet<ExecutionStatus> stati = EnumSet.of(first, rest);
-        List<ScenarioModel> result = Lists.newArrayList();
-        for (ScenarioModel m : scenarios) {
-            ExecutionStatus executionStatus = m.getExecutionStatus();
-            if (stati.contains(executionStatus)) {
-                result.add(m);
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addTag(Tag tag) {
-        this.tagMap.put(tag.toIdString(), tag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addTags(Iterable<Tag> tags) {
-        tags.forEach(this::addTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized Tag getTagWithId(String tagId) {
-        Tag tag = this.tagMap.get(tagId);
-        AssertionUtil.assertNotNull(tag, "Could not find tag with id " + tagId);
-        return tag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized Map<String, Tag> getTagMap() {
-        return tagMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void setTagMap(Map<String, Tag> tagMap) {
-        this.tagMap = tagMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addScenarioModelOrMergeWithExistingOne(ScenarioModel scenarioModel) {
-        Optional<ScenarioModel> existingScenarioModel = findScenarioModel(scenarioModel.getDescription());
-
-        if (existingScenarioModel.isPresent()) {
-            AssertionUtil.assertTrue(scenarioModel.getScenarioCases().size() == 1,
-                "ScenarioModel has more than one case");
-            existingScenarioModel.get().addCase(scenarioModel.getCase(0));
-            existingScenarioModel.get().addDurationInNanos(scenarioModel.getDurationInNanos());
-        } else {
-            addScenarioModel(scenarioModel);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void setTestClass(Class<?> testClass) {
-        AssertionUtil.assertTrue(className == null || testClass.getName().equals(className),
-            "Test class of the same report model was set to different values. 1st value: " + className
-                + ", 2nd value: " + testClass.getName());
-        setClassName(testClass.getName());
-        if (testClass.isAnnotationPresent(Description.class)) {
-            setDescription(testClass.getAnnotation(Description.class).value());
-        }
-
-        As as = testClass.getAnnotation(As.class);
-        AsProvider provider = as != null
-            ? ReflectionUtil.newInstance(as.provider())
-            : ConfigurationUtil.getConfiguration(testClass).getAsProvider();
-        name = provider.as(as, testClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,16 +19,16 @@ import com.tngtech.jgiven.annotation.Hidden;
 public class StageBase<SELF extends StageBase<?>> {
 
     @Hidden
-    @SuppressWarnings( "unchecked" )
+    @SuppressWarnings("unchecked")
     public SELF self() {
-        return (SELF) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A step method for creating ad-hoc steps using lambdas.
      *
      * <h2>Example Usage</h2>
-     * <pre>{@code 
+     * <pre>{@code
      *     given().$( "Two negative arguments", stage -> {
      *        stage.given().argument( -5 )
      *             .and().argument( -6 );
@@ -39,9 +39,8 @@ public class StageBase<SELF extends StageBase<?>> {
      * @param function the implementation of the step in form of a function where the parameter is the stage the step is executed in
      * @since 0.7.1
      */
-    public SELF $( String description, @Hidden StepFunction<? super SELF> function ) throws Exception {
-        function.apply( self() );
-        return self();
+    public SELF $(String description, @Hidden StepFunction<? super SELF> function) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,6 +56,6 @@ public class StageBase<SELF extends StageBase<?>> {
      * @since 0.15.4
      */
     public SELF $(String description) {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

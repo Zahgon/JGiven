@@ -6,7 +6,6 @@ import com.tngtech.jgiven.impl.util.PrintWriterUtil;
 import com.tngtech.jgiven.impl.util.ResourceUtil;
 import com.tngtech.jgiven.report.model.ReportModel;
 import com.tngtech.jgiven.report.model.ScenarioModel;
-
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
@@ -15,24 +14,15 @@ import java.io.UnsupportedEncodingException;
  * Generates a plain text report to a PrintStream.
  */
 public class PlainTextReporter extends PlainTextWriter {
+
     private static final ConfigValue COLOR_CONFIG = Config.config().textColorEnabled();
 
     public static String toString(ScenarioModel scenarioModel) throws UnsupportedEncodingException {
-        ReportModel model = new ReportModel();
-        model.addScenarioModel(scenarioModel);
-        return toString(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String toString(ReportModel model) throws UnsupportedEncodingException {
-        StringWriter stringWriter = new StringWriter();
-        PrintWriter printWriter = new PrintWriter(stringWriter);
-        PlainTextReporter textWriter = new PlainTextReporter(printWriter, ConfigValue.FALSE);
-        try {
-            textWriter.write(model);
-            return stringWriter.toString();
-        } finally {
-            ResourceUtil.close(printWriter);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PlainTextReporter() {
@@ -48,28 +38,20 @@ public class PlainTextReporter extends PlainTextWriter {
     }
 
     public PlainTextReporter write(ReportModel model) {
-        model.accept(this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(ReportModel multiScenarioModel) {
-        writer.println();
-        String title = bold("Test Class: ");
-        title += multiScenarioModel.getClassName();
-        writer.println(title);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(ScenarioModel scenarioModel) {
-        if (scenarioModel.isCasesAsTable()) {
-            scenarioModel.accept(new DataTablePlainTextScenarioWriter(writer, withColor));
-        } else {
-            scenarioModel.accept(new PlainTextScenarioWriter(writer, withColor));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void flush() {
-        writer.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

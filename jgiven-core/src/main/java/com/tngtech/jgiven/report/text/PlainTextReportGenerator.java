@@ -2,7 +2,6 @@ package com.tngtech.jgiven.report.text;
 
 import java.io.File;
 import java.io.PrintWriter;
-
 import com.google.common.io.Files;
 import com.tngtech.jgiven.impl.util.PrintWriterUtil;
 import com.tngtech.jgiven.impl.util.ResourceUtil;
@@ -15,36 +14,25 @@ import org.slf4j.LoggerFactory;
 
 public class PlainTextReportGenerator extends AbstractReportGenerator {
 
-    private static final Logger log = LoggerFactory.getLogger( PlainTextReportGenerator.class );
+    private static final Logger log = LoggerFactory.getLogger(PlainTextReportGenerator.class);
 
-    public AbstractReportConfig createReportConfig( String... args ) {
-        return new PlainTextReportConfig(args);
+    public AbstractReportConfig createReportConfig(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void generate() {
-        generateOutputDirectory();
-        for( ReportModelFile reportModelFile : completeReportModel.getAllReportModels() ) {
-            handleReportModel(reportModelFile.model(), reportModelFile.file());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void generateOutputDirectory() {
         var outputDir = config.getTargetDir();
-        if( !outputDir.exists()  && !outputDir.mkdirs()) {
-            log.error( "Could not create target directory " + outputDir);
+        if (!outputDir.exists() && !outputDir.mkdirs()) {
+            log.error("Could not create target directory " + outputDir);
             return;
         }
     }
 
-    public void handleReportModel( ReportModel model, File file ) {
-        String targetFileName = Files.getNameWithoutExtension( file.getName() ) + ".feature";
-        PrintWriter printWriter = PrintWriterUtil.getPrintWriter( new File( config.getTargetDir(), targetFileName ) );
-
-        try {
-            model.accept( new PlainTextScenarioWriter( printWriter, false ) );
-        } finally {
-            ResourceUtil.close( printWriter );
-        }
+    public void handleReportModel(ReportModel model, File file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

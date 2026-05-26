@@ -9,7 +9,6 @@ final class TagMapper {
     }
 
     static String mapTag(final Tag tag) {
-        final String cssClassOrType = tag.getCssClass() == null ? "jg-tag-" + tag.getType() : tag.getCssClass();
-        return "[." + cssClassOrType + "]#" + tag.toString() + "#";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

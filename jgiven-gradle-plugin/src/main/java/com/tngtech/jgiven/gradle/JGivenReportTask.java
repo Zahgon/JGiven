@@ -23,6 +23,7 @@ import org.gradle.internal.reflect.Instantiator;
 @CacheableTask
 @NonNullApi
 public abstract class JGivenReportTask extends DefaultTask implements Reporting<JGivenReportsContainer> {
+
     private final JGivenReportsContainer reports;
 
     public JGivenReportTask() {
@@ -39,9 +40,7 @@ public abstract class JGivenReportTask extends DefaultTask implements Reporting<
 
     @TaskAction
     public void generate() {
-        getReports().stream()
-            .filter(report -> report.getRequired().get())
-            .forEach(this::generateReport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void generateReport(JGivenReport report) {
@@ -58,17 +57,16 @@ public abstract class JGivenReportTask extends DefaultTask implements Reporting<
     @Nested
     @Override
     public JGivenReportsContainer getReports() {
-        return reports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JGivenReportsContainer reports(Closure closure) {
-        return (JGivenReportsContainer) reports.configure(closure);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JGivenReportsContainer reports(Action<? super JGivenReportsContainer> configureAction) {
-        configureAction.execute(reports);
-        return reports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

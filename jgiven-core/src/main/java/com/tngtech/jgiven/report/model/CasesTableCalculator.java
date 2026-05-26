@@ -15,39 +15,29 @@ public class CasesTableCalculator {
      * @return the table representation for all cases
      */
     public CasesTable collectCases(final ScenarioModel scenario) {
-        final CasesTableVisitor casesTableVisitor = new CasesTableVisitor();
-        scenario.accept(casesTableVisitor);
-        return casesTableVisitor.getTable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class CasesTableVisitor extends ReportModelVisitor {
+
         private final List<String> placeholders = new ArrayList<>();
+
         private boolean withDescriptions = false;
+
         private final List<CasesTable.CaseRow> caseRows = new ArrayList<>();
 
-        @Override public void visit(final ScenarioModel scenarioModel) {
-            super.visit(scenarioModel);
-            placeholders.addAll(scenarioModel.getDerivedParameters());
+        @Override
+        public void visit(final ScenarioModel scenarioModel) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        @Override public void visit(final ScenarioCaseModel scenarioCase) {
-            super.visit(scenarioCase);
-            if (scenarioCase.hasDescription()) {
-                withDescriptions = true;
-            }
-            final CasesTable.CaseRow caseRow = new CasesTable.CaseRow(
-                    scenarioCase.getCaseNr(),
-                    scenarioCase.getDescription(),
-                    scenarioCase.getDerivedArguments(),
-                    scenarioCase.getExecutionStatus(),
-                    scenarioCase.getDurationInNanos(),
-                    scenarioCase.getErrorMessage(),
-                    scenarioCase.getStackTrace());
-            caseRows.add(caseRow);
+        @Override
+        public void visit(final ScenarioCaseModel scenarioCase) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CasesTable getTable() {
-            return new CasesTable(placeholders, withDescriptions, caseRows);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

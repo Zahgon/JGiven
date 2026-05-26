@@ -4,7 +4,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class HelloService {
+
     public String greeting() {
-        return "Greetings from JGiven!";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

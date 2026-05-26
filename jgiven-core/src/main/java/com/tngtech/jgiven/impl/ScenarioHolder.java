@@ -1,24 +1,24 @@
 package com.tngtech.jgiven.impl;
 
 public class ScenarioHolder {
+
     private final ThreadLocal<ScenarioBase> scenario = new ThreadLocal<ScenarioBase>();
 
     private static final ScenarioHolder INSTANCE = new ScenarioHolder();
 
     public static ScenarioHolder get() {
-        return INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioBase getScenarioOfCurrentThread() {
-        return scenario.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setScenarioOfCurrentThread(ScenarioBase scenarioBase) {
-        scenario.set(scenarioBase);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeScenarioOfCurrentThread() {
-        scenario.remove();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -25,7 +25,7 @@ package com.tngtech.jgiven.format;
 public class NotFormatter extends BooleanFormatter {
 
     @Override
-    public String format( Boolean b, String... args ) {
-        return super.format( b, "", "not" );
+    public String format(Boolean b, String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

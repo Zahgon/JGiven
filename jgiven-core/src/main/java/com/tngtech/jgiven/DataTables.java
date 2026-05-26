@@ -1,7 +1,6 @@
 package com.tngtech.jgiven;
 
 import java.util.Arrays;
-
 import com.google.common.collect.Iterables;
 
 /**
@@ -26,15 +25,9 @@ public class DataTables {
      *                        The first {@code numberOfColumns} elements are taken as the header of the table,
      *                        the remaining values as data
      * @return a list of list that contains the same data as {@code data}, but in a two-dimensional form
-     * @throws java.lang.IllegalArgumentException if {@code data.length % numberOfColumns != 0} 
+     * @throws java.lang.IllegalArgumentException if {@code data.length % numberOfColumns != 0}
      */
-    public static Iterable<? extends Iterable<?>> table( int numberOfColumns, Object... data ) {
-        if( data.length % numberOfColumns != 0 ) {
-            throw new IllegalArgumentException( "The provided number of data elements '" + data.length +
-                    "' is not a multiple of " + numberOfColumns );
-        }
-
-        return Iterables.partition( Arrays.asList( data ), numberOfColumns );
+    public static Iterable<? extends Iterable<?>> table(int numberOfColumns, Object... data) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

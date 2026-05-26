@@ -6,8 +6,7 @@ package com.tngtech.jgiven.format;
 public class BooleanFormatter implements ArgumentFormatter<Boolean> {
 
     @Override
-    public String format( Boolean b, String... args ) {
-        return b ? args[0] : args[1];
+    public String format(Boolean b, String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

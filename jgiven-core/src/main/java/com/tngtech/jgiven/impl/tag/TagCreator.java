@@ -30,7 +30,6 @@ public class TagCreator {
     private final AbstractJGivenConfiguration configuration;
 
     public TagCreator(AbstractJGivenConfiguration configuration) {
-
         this.configuration = configuration;
     }
 
@@ -39,25 +38,7 @@ public class TagCreator {
      * Permits the programmatic creation of tags.
      */
     public ResolvedTags toTags(Class<? extends Annotation> annotationClass, String... values) {
-        TagConfiguration tagConfig = toTagConfiguration(annotationClass);
-        if (tagConfig == null) {
-            return new ResolvedTags();
-        }
-
-        List<Tag> tags = processConfiguredAnnotation(tagConfig);
-        if (tags.isEmpty()) {
-            return new ResolvedTags();
-        }
-
-        List<Tag> ancestors = getAllAncestorTags(annotationClass);
-        if (values.length > 0) {
-            List<Tag> explodedTags = getExplodedTags(Iterables.getOnlyElement(tags), values, null, tagConfig);
-            return explodedTags.stream()
-                .map(tag -> new ResolvedTags.ResolvedTag(tag, ancestors))
-                .collect(new TagCollector());
-        } else {
-            return ResolvedTags.from(new ResolvedTags.ResolvedTag(Iterables.getOnlyElement(tags), ancestors));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,17 +46,7 @@ public class TagCreator {
      * Permits the declarative creation of tags
      */
     public ResolvedTags toTags(Annotation annotation) {
-        Class<? extends Annotation> annotationType = annotation.annotationType();
-        TagConfiguration tagConfig = toTagConfiguration(annotationType);
-        if (tagConfig == null) {
-            return new ResolvedTags();
-        }
-
-        List<Tag> tags = processConfiguredAnnotation(tagConfig, annotation);
-        List<Tag> parents = getAllAncestorTags(annotationType);
-        return tags.stream()
-            .map(tag -> new ResolvedTags.ResolvedTag(tag, parents))
-            .collect(new TagCollector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Tag> processConfiguredAnnotation(TagConfiguration tagConfig, Annotation annotation) {
@@ -84,7 +55,6 @@ public class TagCreator {
         }
         Tag tag = createStyledTag(tagConfig);
         tag.setTags(tagConfig.getTags());
-
         Optional<Object> valueOptional = getValuesFromAnnotation(annotation);
         if (valueOptional.isPresent()) {
             Object value = valueOptional.get();
@@ -107,29 +77,22 @@ public class TagCreator {
 
     private List<Tag> processConfiguredAnnotation(TagConfiguration tagConfig) {
         if (!tagConfig.isIgnoreValue()) {
-            log.warn(
-                "Tag configuration 'ignoreValue', set to 'false' is ignored, "
-                    + "because no annotation that could be respected was given.");
+            log.warn("Tag configuration 'ignoreValue', set to 'false' is ignored, " + "because no annotation that could be respected was given.");
         }
-
         Tag tag = createStyledTag(tagConfig);
         tag.setTags(tagConfig.getTags());
         String value = tagConfig.getDefaultValue();
-
         setIfNotNullOrEmpty(value, tag::setValue);
         tag.setDescription(getDescriptionFromGenerator(tagConfig, null, value));
         tag.setHref(getHref(tagConfig, null, value));
-
         return Collections.singletonList(tag);
     }
 
     private Tag createStyledTag(TagConfiguration tagConfig) {
         Tag tag = new Tag(tagConfig.getAnnotationFullType());
-
         tag.setType(tagConfig.getAnnotationType());
         tag.setPrependType(tagConfig.isPrependType());
         tag.setShowInNavigation(tagConfig.showInNavigation());
-
         setIfNotNullOrEmpty(tagConfig.getName(), tag::setName);
         setIfNotNullOrEmpty(tagConfig.getCssClass(), tag::setCssClass);
         setIfNotNullOrEmpty(tagConfig.getColor(), tag::setColor);
@@ -156,56 +119,27 @@ public class TagCreator {
     }
 
     TagConfiguration toTagConfiguration(Class<? extends Annotation> annotationType) {
-        IsTag isTag = annotationType.getAnnotation(IsTag.class);
-        if (isTag != null) {
-            return fromIsTag(isTag, annotationType);
-        }
-
-        return configuration.getTagConfiguration(annotationType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TagConfiguration fromIsTag(IsTag isTag, Class<? extends Annotation> annotationType) {
         String name = isTag.name();
-
-        return TagConfiguration.builder(annotationType)
-            .defaultValue(isTag.value())
-            .description(isTag.description())
-            .explodeArray(isTag.explodeArray())
-            .ignoreValue(isTag.ignoreValue())
-            .prependType(isTag.prependType())
-            .name(name)
-            .descriptionGenerator(isTag.descriptionGenerator())
-            .cssClass(isTag.cssClass())
-            .color(isTag.color())
-            .style(isTag.style())
-            .tags(getNamesOfParentTags(annotationType))
-            .href(isTag.href())
-            .hrefGenerator(isTag.hrefGenerator())
-            .showInNavigation(isTag.showInNavigation())
-            .build();
+        return TagConfiguration.builder(annotationType).defaultValue(isTag.value()).description(isTag.description()).explodeArray(isTag.explodeArray()).ignoreValue(isTag.ignoreValue()).prependType(isTag.prependType()).name(name).descriptionGenerator(isTag.descriptionGenerator()).cssClass(isTag.cssClass()).color(isTag.color()).style(isTag.style()).tags(getNamesOfParentTags(annotationType)).href(isTag.href()).hrefGenerator(isTag.hrefGenerator()).showInNavigation(isTag.showInNavigation()).build();
     }
 
     private List<String> getNamesOfParentTags(Class<? extends Annotation> annotationType) {
-        return getTagAnnotationsOn(annotationType)
-            .flatMap(resolvedTags -> resolvedTags.getDeclaredTags().stream())
-            .map(Tag::toIdString)
-            .collect(Collectors.toList());
+        return getTagAnnotationsOn(annotationType).flatMap(resolvedTags -> resolvedTags.getDeclaredTags().stream()).map(Tag::toIdString).collect(Collectors.toList());
     }
 
     private List<Tag> getAllAncestorTags(Class<? extends Annotation> annotationType) {
-        return getTagAnnotationsOn(annotationType)
-            .flatMap(resolvedTags -> resolvedTags.resolvedTags.stream())
-            .flatMap(tag -> {
-                Stream<Tag> tagStream = Stream.of(tag.tag);
-                return Stream.concat(tagStream, tag.ancestors.stream());
-            })
-            .collect(Collectors.toList());
+        return getTagAnnotationsOn(annotationType).flatMap(resolvedTags -> resolvedTags.resolvedTags.stream()).flatMap(tag -> {
+            Stream<Tag> tagStream = Stream.of(tag.tag);
+            return Stream.concat(tagStream, tag.ancestors.stream());
+        }).collect(Collectors.toList());
     }
 
     private Stream<ResolvedTags> getTagAnnotationsOn(Class<? extends Annotation> annotationType) {
-        return Arrays.stream(annotationType.getAnnotations())
-            .filter(a -> a.annotationType().isAnnotationPresent(IsTag.class))
-            .map(this::toTags);
+        return Arrays.stream(annotationType.getAnnotations()).filter(a -> a.annotationType().isAnnotationPresent(IsTag.class)).map(this::toTags);
     }
 
     private List<String> toStringList(Object[] value) {
@@ -216,35 +150,23 @@ public class TagCreator {
         return values;
     }
 
-    private String getDescriptionFromGenerator(TagConfiguration tagConfiguration, Annotation annotation, Object
-        value) {
+    private String getDescriptionFromGenerator(TagConfiguration tagConfiguration, Annotation annotation, Object value) {
         try {
-            return tagConfiguration.getDescriptionGenerator().getDeclaredConstructor().newInstance()
-                .generateDescription(tagConfiguration, annotation, value);
+            return tagConfiguration.getDescriptionGenerator().getDeclaredConstructor().newInstance().generateDescription(tagConfiguration, annotation, value);
         } catch (Exception e) {
-            throw new JGivenWrongUsageException(
-                "Error while trying to generate the description for annotation " + annotation
-                    + " using DescriptionGenerator class "
-                    + tagConfiguration.getDescriptionGenerator() + ": " + e.getMessage(),
-                e);
+            throw new JGivenWrongUsageException("Error while trying to generate the description for annotation " + annotation + " using DescriptionGenerator class " + tagConfiguration.getDescriptionGenerator() + ": " + e.getMessage(), e);
         }
     }
 
     private String getHref(TagConfiguration tagConfiguration, Annotation annotation, Object value) {
         try {
-            return tagConfiguration.getHrefGenerator().getDeclaredConstructor().newInstance()
-                .generateHref(tagConfiguration, annotation, value);
+            return tagConfiguration.getHrefGenerator().getDeclaredConstructor().newInstance().generateHref(tagConfiguration, annotation, value);
         } catch (Exception e) {
-            throw new JGivenWrongUsageException(
-                "Error while trying to generate the href for annotation " + annotation
-                    + " using HrefGenerator class "
-                    + tagConfiguration.getHrefGenerator() + ": " + e.getMessage(),
-                e);
+            throw new JGivenWrongUsageException("Error while trying to generate the href for annotation " + annotation + " using HrefGenerator class " + tagConfiguration.getHrefGenerator() + ": " + e.getMessage(), e);
         }
     }
 
-    private List<Tag> getExplodedTags(Tag originalTag, Object[] values, Annotation annotation,
-                                      TagConfiguration tagConfig) {
+    private List<Tag> getExplodedTags(Tag originalTag, Object[] values, Annotation annotation, TagConfiguration tagConfig) {
         List<Tag> result = Lists.newArrayList();
         for (Object singleValue : values) {
             Tag newTag = originalTag.copy();
@@ -255,5 +177,4 @@ public class TagCreator {
         }
         return result;
     }
-
 }

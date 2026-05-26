@@ -1,97 +1,88 @@
 package com.tngtech.jgiven.attachment;
 
 import static com.tngtech.jgiven.attachment.MediaType.Type.*;
-
 import java.nio.charset.Charset;
-
 import com.tngtech.jgiven.impl.util.ApiUtil;
 
 /**
  * Represents a (simplified) <a href="http://www.iana.org/assignments/media-types/media-types.xhtml">Media Type</a>.
-
+ *
  * @since 0.7.0
  */
 public class MediaType {
 
-    private static final Charset UTF_8 = Charset.forName( "utf8" );
+    private static final Charset UTF_8 = Charset.forName("utf8");
 
     /**
      * Represents the type of a Media Type
      */
     public static enum Type {
-        APPLICATION( "application" ),
-        AUDIO( "audio" ),
-        IMAGE( "image" ),
-        TEXT( "text" ),
-        VIDEO( "video" );
+
+        APPLICATION("application"), AUDIO("audio"), IMAGE("image"), TEXT("text"), VIDEO("video");
 
         private final String value;
 
-        Type( String value ) {
+        Type(String value) {
             this.value = value;
         }
 
         @Override
         public String toString() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Get the type from a given string
          */
-        public static Type fromString( String string ) {
-            for( Type type : values() ) {
-                if( type.value.equalsIgnoreCase( string ) ) {
-                    return type;
-                }
-            }
-            throw new IllegalArgumentException( "Unknown type " + string );
+        public static Type fromString(String string) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
      * image/gif
      */
-    public static final MediaType GIF = image( "gif" );
+    public static final MediaType GIF = image("gif");
 
     /**
      * image/png
      */
-    public static final MediaType PNG = image( "png" );
+    public static final MediaType PNG = image("png");
 
     /**
      * image/jpeg
      */
-    public static final MediaType JPEG = image( "jpeg" );
+    public static final MediaType JPEG = image("jpeg");
 
     /**
      * image/svg+xml
      */
-    public static final MediaType SVG_UTF_8 = imageUtf8( "svg+xml; charset=utf-8" );
+    public static final MediaType SVG_UTF_8 = imageUtf8("svg+xml; charset=utf-8");
 
     /**
      * text/plain
      */
-    public static final MediaType PLAIN_TEXT_UTF_8 = textUtf8( "plain" );
+    public static final MediaType PLAIN_TEXT_UTF_8 = textUtf8("plain");
 
     /**
      * application/json
      */
-    public static final MediaType JSON_UTF_8 = applicationUtf8( "json" );
+    public static final MediaType JSON_UTF_8 = applicationUtf8("json");
 
     /**
      * application/xml
      */
-    public static final MediaType APPLICATION_XML_UTF_8 = applicationUtf8( "xml" );
+    public static final MediaType APPLICATION_XML_UTF_8 = applicationUtf8("xml");
 
     /**
      * text/xml
      */
-    public static final MediaType XML_UTF_8 = textUtf8( "xml" );
+    public static final MediaType XML_UTF_8 = textUtf8("xml");
 
     private final Type type;
+
     private final String subType;
+
     private final boolean binary;
 
     /**
@@ -107,17 +98,17 @@ public class MediaType {
      *                 content will be encoded as Base64 when stored in the JSON model.
      * @throws com.tngtech.jgiven.exception.JGivenWrongUsageException if any of the parameters is {@code null}
      */
-    private MediaType( Type type, String subType, boolean binary ) {
-        this.type = ApiUtil.notNull( type, "type must not be null" );
-        this.subType = ApiUtil.notNull( subType, "subType must not be null" );
+    private MediaType(Type type, String subType, boolean binary) {
+        this.type = ApiUtil.notNull(type, "type must not be null");
+        this.subType = ApiUtil.notNull(subType, "subType must not be null");
         this.binary = binary;
         this.charset = null;
     }
 
-    private MediaType( Type type, String subType, Charset charset ) {
-        this.type = ApiUtil.notNull( type, "type must not be null" );
-        this.subType = ApiUtil.notNull( subType, "subType must not be null" );
-        this.charset = ApiUtil.notNull( charset, "charset must not be null" );
+    private MediaType(Type type, String subType, Charset charset) {
+        this.type = ApiUtil.notNull(type, "type must not be null");
+        this.subType = ApiUtil.notNull(subType, "subType must not be null");
+        this.charset = ApiUtil.notNull(charset, "charset must not be null");
         this.binary = false;
     }
 
@@ -125,25 +116,25 @@ public class MediaType {
      * The type of the Media Type.
      */
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The subtype of the Media Type.
      */
     public String getSubType() {
-        return subType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Whether this media type is binary or not.
      */
     public boolean isBinary() {
-        return binary;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isImage() {
-        return type == IMAGE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,99 +142,95 @@ public class MediaType {
      * @throws java.lang.IllegalArgumentException if no charset is specified
      */
     public Charset getCharset() {
-        if( charset == null ) {
-            throw new IllegalArgumentException( "No charset is specified for media type " + this );
-        }
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String asString() {
-        return type.value + "/" + subType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a binary media type with the given type and subtype
      * @throws com.tngtech.jgiven.exception.JGivenWrongUsageException if any of the given arguments is {@code null}
      */
-    public static MediaType binary( MediaType.Type type, String subType ) {
-        return new MediaType( type, subType, true );
+    public static MediaType binary(MediaType.Type type, String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a non-binary media type with the given type, subtype, and charSet
      * @throws com.tngtech.jgiven.exception.JGivenWrongUsageException if any of the given arguments is {@code null}
      */
-    public static MediaType nonBinary( MediaType.Type type, String subType, Charset charSet ) {
-        ApiUtil.notNull( charSet, "charset must not be null" );
-        return new MediaType( type, subType, charSet );
+    public static MediaType nonBinary(MediaType.Type type, String subType, Charset charSet) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a non-binary media type with the given type, subtype, and UTF-8 encoding
      * @throws com.tngtech.jgiven.exception.JGivenWrongUsageException if any of the given arguments is {@code null}
      */
-    public static MediaType nonBinaryUtf8( MediaType.Type type, String subType ) {
-        return new MediaType( type, subType, UTF_8 );
+    public static MediaType nonBinaryUtf8(MediaType.Type type, String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a binary image media type with the given subtype.
      */
-    public static MediaType image( String subType ) {
-        return binary( IMAGE, subType );
+    public static MediaType image(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a textual image media type with the given subtype and UTF-8 encoding
      */
-    public static MediaType imageUtf8( String subType ) {
-        return nonBinaryUtf8( IMAGE, subType );
+    public static MediaType imageUtf8(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a binary application media type with the given subtype.
      */
-    public static MediaType application( String subType ) {
-        return binary( APPLICATION, subType );
+    public static MediaType application(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a textual application media type with the given subtype and UTF-8 encoding
      */
-    public static MediaType applicationUtf8( String subType ) {
-        return nonBinaryUtf8( APPLICATION, subType );
+    public static MediaType applicationUtf8(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a binary video media type with the given subtype.
      */
-    public static MediaType video( String subType ) {
-        return binary( VIDEO, subType );
+    public static MediaType video(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a binary audio media type with the given subtype.
      */
-    public static MediaType audio( String subType ) {
-        return binary( AUDIO, subType );
+    public static MediaType audio(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a non-binary text media type with the given subtype and a specified encoding
      */
-    public static MediaType text( String subType, Charset charset ) {
-        return nonBinary( TEXT, subType, charset );
+    public static MediaType text(String subType, Charset charset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Creates a non-binary text media type with the given subtype.
      */
-    public static MediaType textUtf8( String subType ) {
-        return text( subType, UTF_8 );
+    public static MediaType textUtf8(String subType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return type+"/"+subType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -38,46 +38,27 @@ public class AsciiDocReportGenerator extends AbstractReportGenerator {
     private static final Logger log = LoggerFactory.getLogger(AsciiDocReportGenerator.class);
 
     private final AsciiDocBlockConverter blockConverter = new AsciiDocBlockConverter();
+
     private final List<String> featureFiles = new ArrayList<>();
+
     private final List<String> failedScenarioFiles = new ArrayList<>();
+
     private final List<String> pendingScenarioFiles = new ArrayList<>();
+
     private final List<String> abortedScenarioFiles = new ArrayList<>();
+
     private File targetDir;
+
     private File featuresDir;
 
     @Override
     public AsciiDocReportConfig createReportConfig(String... args) {
-        return new AsciiDocReportConfig(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void generate() {
-        if (config == null) {
-            throw new IllegalStateException("AsciiDocReporter must be configured before generating a report.");
-        }
-
-        if (!prepareDirectories(config.getTargetDir())) {
-            return;
-        }
-
-        if (completeReportModel == null) {
-            loadReportModel();
-        }
-
-        writeFeatureFiles();
-
-        writeIndexFileForAllScenarios();
-
-        writeIndexFileForFailedScenarios();
-
-        writeIndexFileForPendingScenarios();
-
-        writeIndexFileForAbortedScenarios();
-
-        writeTotalStatisticsFile();
-
-        writeIndexFileForFullReport(config.getTitle());
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean prepareDirectories(final File targetDir) {
@@ -86,29 +67,22 @@ public class AsciiDocReportGenerator extends AbstractReportGenerator {
             log.error("Target directory was not configured");
             return false;
         }
-
         if (!ensureDirectoryExists(this.targetDir)) {
             return false;
         }
-
         featuresDir = new File(this.targetDir.getPath() + "/features");
         return ensureDirectoryExists(featuresDir);
     }
 
     private void writeFeatureFiles() {
-        completeReportModel.getAllReportModels().stream()
-                .sorted(Comparator.comparing(AsciiDocReportGenerator::byFeatureName))
-                .forEach(reportModelFile -> {
-                    final var featureFileName = Files.getNameWithoutExtension(
-                            reportModelFile.file().getName()) + ".asciidoc";
-                    writeAsciiDocBlocksToFile(new File(featuresDir, featureFileName),
-                            collectReportBlocks(reportModelFile, featureFileName));
-                });
+        completeReportModel.getAllReportModels().stream().sorted(Comparator.comparing(AsciiDocReportGenerator::byFeatureName)).forEach(reportModelFile -> {
+            final var featureFileName = Files.getNameWithoutExtension(reportModelFile.file().getName()) + ".asciidoc";
+            writeAsciiDocBlocksToFile(new File(featuresDir, featureFileName), collectReportBlocks(reportModelFile, featureFileName));
+        });
     }
 
     private List<String> collectReportBlocks(final ReportModelFile reportModelFile, final String featureFileName) {
         featureFiles.add(featureFileName);
-
         final var statistics = completeReportModel.getStatistics(reportModelFile);
         if (statistics.numFailedScenarios > 0) {
             failedScenarioFiles.add(featureFileName);
@@ -116,76 +90,47 @@ public class AsciiDocReportGenerator extends AbstractReportGenerator {
         if (statistics.numPendingScenarios > 0) {
             pendingScenarioFiles.add(featureFileName);
         }
-        if (statistics.numAbortedScenarios >0){
+        if (statistics.numAbortedScenarios > 0) {
             abortedScenarioFiles.add(featureFileName);
         }
-
         final var visitor = new AsciiDocReportModelVisitor(blockConverter, statistics);
         reportModelFile.model().accept(visitor);
-
         return visitor.getResult();
     }
 
     private void writeIndexFileForAllScenarios() {
-        final var snippetGenerator = new AsciiDocSnippetGenerator(
-                "All Scenarios", "scenarios in total", this.featureFiles, "",
-                this.completeReportModel.getTotalStatistics().numScenarios);
-
-        writeAsciiDocBlocksToFile(new File(targetDir, "allScenarios.asciidoc"),
-                snippetGenerator.generateIndexSnippet());
+        final var snippetGenerator = new AsciiDocSnippetGenerator("All Scenarios", "scenarios in total", this.featureFiles, "", this.completeReportModel.getTotalStatistics().numScenarios);
+        writeAsciiDocBlocksToFile(new File(targetDir, "allScenarios.asciidoc"), snippetGenerator.generateIndexSnippet());
     }
 
     private void writeIndexFileForFailedScenarios() {
         final var scenarioKind = "failed";
-        final var snippetGenerator = new AsciiDocSnippetGenerator(
-                "Failed Scenarios", "failed scenarios", this.failedScenarioFiles, scenarioKind,
-                this.completeReportModel.getTotalStatistics().numFailedScenarios);
-
-        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"),
-                snippetGenerator.generateIndexSnippet());
+        final var snippetGenerator = new AsciiDocSnippetGenerator("Failed Scenarios", "failed scenarios", this.failedScenarioFiles, scenarioKind, this.completeReportModel.getTotalStatistics().numFailedScenarios);
+        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"), snippetGenerator.generateIndexSnippet());
     }
 
     private void writeIndexFileForPendingScenarios() {
         final var scenarioKind = "pending";
-        final var snippetGenerator = new AsciiDocSnippetGenerator(
-                "Pending Scenarios", "pending scenarios", this.pendingScenarioFiles, scenarioKind,
-                this.completeReportModel.getTotalStatistics().numPendingScenarios);
-
-        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"),
-                snippetGenerator.generateIndexSnippet());
+        final var snippetGenerator = new AsciiDocSnippetGenerator("Pending Scenarios", "pending scenarios", this.pendingScenarioFiles, scenarioKind, this.completeReportModel.getTotalStatistics().numPendingScenarios);
+        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"), snippetGenerator.generateIndexSnippet());
     }
 
     private void writeIndexFileForAbortedScenarios() {
         final var scenarioKind = "aborted";
-        final var snippetGenerator = new AsciiDocSnippetGenerator(
-                "Aborted Scenarios", "aborted scenarios", this.abortedScenarioFiles, scenarioKind,
-                this.completeReportModel.getTotalStatistics().numAbortedScenarios);
-
-        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"),
-                snippetGenerator.generateIndexSnippet());
+        final var snippetGenerator = new AsciiDocSnippetGenerator("Aborted Scenarios", "aborted scenarios", this.abortedScenarioFiles, scenarioKind, this.completeReportModel.getTotalStatistics().numAbortedScenarios);
+        writeAsciiDocBlocksToFile(new File(targetDir, scenarioKind + "Scenarios.asciidoc"), snippetGenerator.generateIndexSnippet());
     }
 
     private void writeTotalStatisticsFile() {
-
-        final ListMultimap<String, ReportStatistics> featureStatistics = completeReportModel.getAllReportModels()
-                .stream()
-                .collect(Multimaps.toMultimap(
-                        modelFile -> modelFile.model().getName(),
-                        completeReportModel::getStatistics,
-                        MultimapBuilder.hashKeys().arrayListValues()::build));
-
-        final var statisticsBlock = blockConverter.convertStatisticsBlock(
-                featureStatistics, completeReportModel.getTotalStatistics());
-
-        writeAsciiDocBlocksToFile(new File(targetDir, "totalStatistics.asciidoc"),
-                Collections.singletonList(statisticsBlock));
+        final ListMultimap<String, ReportStatistics> featureStatistics = completeReportModel.getAllReportModels().stream().collect(Multimaps.toMultimap(modelFile -> modelFile.model().getName(), completeReportModel::getStatistics, MultimapBuilder.hashKeys().arrayListValues()::build));
+        final var statisticsBlock = blockConverter.convertStatisticsBlock(featureStatistics, completeReportModel.getTotalStatistics());
+        writeAsciiDocBlocksToFile(new File(targetDir, "totalStatistics.asciidoc"), Collections.singletonList(statisticsBlock));
     }
 
     private void writeIndexFileForFullReport(final String reportTitle) {
         final var resourceUrl = Resources.getResource(this.getClass(), "index.asciidoc");
         try {
             final var indexLines = Resources.readLines(resourceUrl, Charset.defaultCharset());
-
             try (var writer = PrintWriterUtil.getPrintWriter(new File(targetDir, "index.asciidoc"))) {
                 writer.println("= " + reportTitle);
                 indexLines.forEach(writer::println);
@@ -204,9 +149,7 @@ public class AsciiDocReportGenerator extends AbstractReportGenerator {
     }
 
     private static String byFeatureName(ReportModelFile modelFile) {
-        return (null != modelFile.model().getName())
-                ? modelFile.model().getName()
-                : modelFile.model().getClassName();
+        return (null != modelFile.model().getName()) ? modelFile.model().getName() : modelFile.model().getClassName();
     }
 
     private static void writeAsciiDocBlocksToFile(final File file, final List<String> asciiDocBlocks) {
@@ -217,5 +160,4 @@ public class AsciiDocReportGenerator extends AbstractReportGenerator {
             }
         }
     }
-
 }

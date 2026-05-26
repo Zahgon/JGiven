@@ -4,12 +4,12 @@ import com.google.common.base.Joiner;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import com.tngtech.jgiven.attachment.Attachment;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 public class StepModel {
+
     /**
      * The original name of this step as it appeared in the Java code.
      */
@@ -78,177 +78,148 @@ public class StepModel {
     public StepModel() {
     }
 
-    public StepModel( String name, List<Word> words ) {
-        this.setName( name );
-        this.setWords( Lists.newArrayList( words ) );
+    public StepModel(String name, List<Word> words) {
+        this.setName(name);
+        this.setWords(Lists.newArrayList(words));
     }
 
-    public void accept( ReportModelVisitor visitor ) {
-        visitor.visit( this );
+    public void accept(ReportModelVisitor visitor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCompleteSentence() {
-        return Joiner.on( ' ' ).join( this.words );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public StepModel addWords( Word... words ) {
-        this.words.addAll( Arrays.asList( words ) );
-        return this;
+    public StepModel addWords(Word... words) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPending() {
-        return getStatus() == StepStatus.PENDING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFailed() {
-        return getStatus() == StepStatus.FAILED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSkipped() {
-        return getStatus() == StepStatus.SKIPPED;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StepStatus getStatus() {
-        return status;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setStatus( StepStatus status ) {
-        this.status = status;
+    public void setStatus(StepStatus status) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDurationInNanos() {
-        return durationInNanos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDurationInNanos( long durationInNanos ) {
-        this.durationInNanos = durationInNanos;
+    public void setDurationInNanos(long durationInNanos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Word getWord( int i ) {
-        return words.get( i );
+    public Word getWord(int i) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExtendedDescription() {
-        return extendedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasExtendedDescription() {
-        return extendedDescription != null || Iterables.size( nestedSteps ) > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setExtendedDescription( String extendedDescription ) {
-        this.extendedDescription = extendedDescription;
+    public void setExtendedDescription(String extendedDescription) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getComment() {
-        return comment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setComment( String comment ) {
-        this.comment = comment;
+    public void setComment(String comment) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Word> getWords() {
-        return Collections.unmodifiableList( words );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Word getLastWord() {
-        return this.words.get( this.words.size() - 1 );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addAttachment( Attachment attachment ) {
-        if( attachments == null ) {
-            attachments = Lists.newArrayList();
-        }
-        AttachmentModel attachmentModel = new AttachmentModel();
-        attachmentModel.setTitle( attachment.getTitle() );
-        attachmentModel.setValue( attachment.getContent() );
-        attachmentModel.setFileName( attachment.getFileName() );
-        attachmentModel.setMediaType( attachment.getMediaType().asString() );
-        attachmentModel.setIsBinary( attachment.getMediaType().isBinary() );
-        attachmentModel.setShowDirectly( attachment.getShowDirectly() );
-        attachments.add( attachmentModel );
+    public void addAttachment(Attachment attachment) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<AttachmentModel> getAttachments() {
-        if( attachments != null ) {
-            return attachments;
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addNestedStep( StepModel stepModel ) {
-        if( nestedSteps == null ) {
-            nestedSteps = Lists.newArrayList();
-        }
-        nestedSteps.add( stepModel );
+    public void addNestedStep(StepModel stepModel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<StepModel> getNestedSteps() {
-        if( nestedSteps != null ) {
-            return nestedSteps;
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setNestedSteps( List<StepModel> nestedSteps ) {
-        this.nestedSteps = nestedSteps;
+    public void setNestedSteps(List<StepModel> nestedSteps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean isSectionTitle() {
-        return isSectionTitle == null ? false : isSectionTitle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setIsSectionTitle( boolean isSectionTitle ) {
-        this.isSectionTitle = isSectionTitle ? true : null;
+    public void setIsSectionTitle(boolean isSectionTitle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setName( String name ) {
-        this.name = name;
+    public void setName(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setWords( List<Word> words ) {
-        this.words = Lists.newArrayList( words );
+    public void setWords(List<Word> words) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addIntroWord( Word introWord ) {
-        words.add( 0, introWord );
+    public void addIntroWord(Word introWord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasInlineAttachment() {
-        if( attachments == null ) {
-            return false;
-        }
-        for( AttachmentModel model : attachments ) {
-            if( model.isShowDirectly() ) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasAttachment() {
-        return !getAttachments().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDepth() {
-        return depth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDepth( int depth ) {
-        this.depth = depth;
+    public void setDepth(int depth) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isParentFailed() {
-        return parentFailed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setParentFailed( boolean parentFailed ) {
-        this.parentFailed = parentFailed;
+    public void setParentFailed(boolean parentFailed) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

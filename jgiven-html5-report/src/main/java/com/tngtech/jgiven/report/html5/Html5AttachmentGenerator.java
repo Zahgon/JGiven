@@ -35,14 +35,21 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 class Html5AttachmentGenerator extends ReportModelVisitor {
+
     private static final Logger log = LoggerFactory.getLogger(Html5AttachmentGenerator.class);
+
     private static final String ATTACHMENT_DIRNAME = "attachments";
+
     public static final int MINIMAL_THUMBNAIL_SIZE = 20;
 
     private File attachmentsDir;
+
     private String subDir;
+
     private final Multiset<String> fileCounter = HashMultiset.create();
+
     private final Set<String> usedFileNames = Sets.newHashSet();
+
     private String htmlSubDir;
 
     public Html5AttachmentGenerator() {
@@ -54,22 +61,12 @@ class Html5AttachmentGenerator extends ReportModelVisitor {
     }
 
     public void generateAttachments(File targetDir, ReportModel model) {
-        subDir = ATTACHMENT_DIRNAME + File.separatorChar + model.getClassName().replace('.', File.separatorChar);
-        htmlSubDir = subDir.replace(File.separatorChar, '/');
-        attachmentsDir = new File(targetDir, subDir);
-
-        if (!attachmentsDir.exists() && !attachmentsDir.mkdirs()) {
-            throw new JGivenInstallationException("Could not create directory " + attachmentsDir);
-        }
-        model.accept(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void visit(StepModel stepModel) {
-        List<AttachmentModel> attachments = stepModel.getAttachments();
-        for (AttachmentModel attachment : attachments) {
-            writeAttachment(attachment);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeAttachment(AttachmentModel attachment) {
@@ -84,50 +81,23 @@ class Html5AttachmentGenerator extends ReportModelVisitor {
         if (mediaType.is(MediaType.SVG_UTF_8)) {
             return "svg";
         }
-
         if (mediaType.is(MediaType.ICO)) {
             return "ico";
         }
-
         if (mediaType.is(MediaType.BMP)) {
             return "bmp";
         }
-
         return mediaType.subtype();
     }
 
     File getTargetFile(String fileName, String extension) {
-        if (fileName == null) {
-            fileName = "attachment";
-        }
-
-        int count = fileCounter.count(fileName);
-        fileCounter.add(fileName);
-
-        String suffix = "";
-        if (count > 0) {
-            count += 1;
-            suffix = String.valueOf(count);
-        }
-
-        String fileNameWithExtension = fileName + suffix + "." + extension;
-
-        while (usedFileNames.contains(fileNameWithExtension)) {
-            fileCounter.add(fileName);
-            count++;
-            suffix = String.valueOf(count);
-            fileNameWithExtension = fileName + suffix + "." + extension;
-        }
-        usedFileNames.add(fileNameWithExtension);
-        return new File(attachmentsDir, fileNameWithExtension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private File getThumbnailFileFor(File originalImage) {
         String orgName = originalImage.getName();
         String newName = "";
-
         int dotIndex = orgName.lastIndexOf(".");
-
         if (dotIndex == -1) {
             newName = orgName + "-thumb";
         } else {
@@ -135,7 +105,6 @@ class Html5AttachmentGenerator extends ReportModelVisitor {
             newName = orgName.substring(0, dotIndex) + "-thumb." + extension;
         }
         return new File(attachmentsDir, newName);
-
     }
 
     private File writeFile(AttachmentModel attachment, MediaType mediaType) {
@@ -176,20 +145,7 @@ class Html5AttachmentGenerator extends ReportModelVisitor {
     }
 
     static BufferedImage scaleDown(BufferedImage before) {
-        double xFactor = Math.min(1.0, MINIMAL_THUMBNAIL_SIZE / (double) before.getWidth());
-        double yFactor = Math.min(1.0, MINIMAL_THUMBNAIL_SIZE / (double) before.getHeight());
-
-        double factor = Math.max(xFactor, yFactor);
-
-        int width = (int) Math.round(before.getWidth() * factor);
-        int height = (int) Math.round(before.getHeight() * factor);
-        BufferedImage after = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-
-        AffineTransform at = new AffineTransform();
-        at.scale(factor, factor);
-        AffineTransformOp scaleOp = new AffineTransformOp(at, AffineTransformOp.TYPE_BILINEAR);
-
-        return scaleOp.filter(before, after);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private byte[] bufferedImageToBase64(BufferedImage bi, String extension) {
@@ -214,54 +170,18 @@ class Html5AttachmentGenerator extends ReportModelVisitor {
     }
 
     Dimension getImageDimension(byte[] givenImage) {
-        Dimension dimension = new Dimension();
-        try (ByteArrayInputStream inputStream = new ByteArrayInputStream(givenImage)) {
-            BufferedImage image = ImageIO.read(inputStream);
-            dimension.height = image.getHeight();
-            dimension.width = image.getWidth();
-        } catch (IOException e) {
-            log.error("The converted png image cannot be read.");
-        }
-
-        return dimension;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void createSVGThumbFile(File targetFile, String base64Image, Dimension dimension) {
-        String xmlFormat = getXMLFormat(base64Image, dimension);
-        try (FileWriter fileWriter = new FileWriter(targetFile)) {
-            fileWriter.write(xmlFormat);
-        } catch (IOException e) {
-            log.error("Error writing the thumbnail svg to " + targetFile);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getXMLFormat(String base64Image, Dimension dimension) {
-        return "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" "
-                + "height=\"" + dimension.getHeight() + "px\" width=\"" + dimension.getWidth() + "px\">"
-                + "<image height=\"100%\" width=\"100%\" xlink:href=\"data:image/png;base64, " + base64Image + "\"/>"
-                + "</svg>";
+        return "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" " + "height=\"" + dimension.getHeight() + "px\" width=\"" + dimension.getWidth() + "px\">" + "<image height=\"100%\" width=\"100%\" xlink:href=\"data:image/png;base64, " + base64Image + "\"/>" + "</svg>";
     }
 
     String getPNGFromSVG(File givenSVG) {
-        PNGTranscoder transcoder = new PNGTranscoder();
-        TranscoderInput transcoderInput = new TranscoderInput();
-        TranscoderOutput transcoderOutput = new TranscoderOutput();
-
-        try (FileInputStream inputStream = new FileInputStream(givenSVG);
-             ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
-            transcoderInput.setInputStream(inputStream);
-            transcoderOutput.setOutputStream(outputStream);
-
-            transcoder.transcode(transcoderInput, transcoderOutput);
-            return BaseEncoding.base64().encode(outputStream.toByteArray());
-        } catch (FileNotFoundException e) {
-            log.error("Error while reading the initial svg file.");
-        } catch (IOException e) {
-            log.error("Error closing the {} file", givenSVG);
-        } catch (TranscoderException e) {
-            log.error("Error while transcoding the svg file to png. Is the svg formatted correctly?");
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

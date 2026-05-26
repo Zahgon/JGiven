@@ -15,37 +15,36 @@ public class Stage<SELF extends Stage<?>> extends StageBase<SELF> {
 
     @IntroWord
     public SELF given() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @IntroWord
     public SELF when() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @IntroWord
     public SELF then() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @IntroWord
     public SELF and() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @IntroWord
     public SELF with() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @IntroWord
     public SELF but() {
-        return self();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @StepComment
-    public SELF comment( String comment ) {
-        return self();
+    public SELF comment(String comment) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

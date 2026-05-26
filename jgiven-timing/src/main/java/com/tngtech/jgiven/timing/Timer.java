@@ -7,29 +7,28 @@ import java.util.concurrent.TimeUnit;
  * A wrapper class for a timer.
  */
 public class Timer {
+
     private Stopwatch timer;
+
     private boolean isTimerStarted = false;
 
     void setTimer(Stopwatch givenStopwatch) {
-        this.timer = givenStopwatch;
-        this.isTimerStarted = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void start() {
-        this.timer = Stopwatch.createStarted();
-        this.isTimerStarted = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void stop() {
-        timer.stop();
-        this.isTimerStarted = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean getIsTimerStarted() {
-        return this.isTimerStarted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     long elapsed(TimeUnit givenTimeUnit) {
-        return this.timer.elapsed(givenTimeUnit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

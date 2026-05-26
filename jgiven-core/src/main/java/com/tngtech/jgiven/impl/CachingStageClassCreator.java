@@ -8,16 +8,16 @@ import net.bytebuddy.TypeCache;
 public class CachingStageClassCreator implements StageClassCreator {
 
     private StageClassCreator stageCreator;
-    private static TypeCache<Class<?>> typeCache = new TypeCache<>( TypeCache.Sort.SOFT );
 
-    public CachingStageClassCreator( StageClassCreator stageCreator ){
+    private static TypeCache<Class<?>> typeCache = new TypeCache<>(TypeCache.Sort.SOFT);
+
+    public CachingStageClassCreator(StageClassCreator stageCreator) {
         this.stageCreator = stageCreator;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public <T> Class<? extends T> createStageClass( Class<T> stageClass ){
-        return (Class<? extends T>) typeCache.findOrInsert( stageClass.getClassLoader(), stageClass,
-                () -> stageCreator.createStageClass( stageClass ) );
+    public <T> Class<? extends T> createStageClass(Class<T> stageClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

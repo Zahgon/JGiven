@@ -1,25 +1,34 @@
 package com.tngtech.jgiven.report.model;
 
 import java.util.*;
-
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 
 public class ScenarioModel {
+
     private String className;
+
     private String testMethodName;
+
     private String description;
+
     private String extendedDescription;
 
     /**
      * A list of tag ids
      */
     private Set<String> tagIds = Sets.newLinkedHashSet();
+
     private final List<String> explicitParameters = Lists.newArrayList();
+
     private final List<String> derivedParameters = Lists.newArrayList();
+
     private final List<ScenarioCaseModel> scenarioCases = Lists.newArrayList();
+
     private boolean casesAsTable;
+
     private long durationInNanos;
+
     private ExecutionStatus executionStatus;
 
     public ScenarioModel() {
@@ -42,24 +51,15 @@ public class ScenarioModel {
     }
 
     public void accept(ReportModelVisitor visitor) {
-        visitor.visit(this);
-        for (ScenarioCaseModel scenarioCase : getScenarioCases()) {
-            scenarioCase.accept(visitor);
-        }
-        visitor.visitEnd(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addCase(ScenarioCaseModel scenarioCase) {
-        scenarioCase.setCaseNr(scenarioCases.size() + 1);
-        scenarioCases.add(scenarioCase);
-        executionStatus = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutionStatus getExecutionStatus() {
-        if (executionStatus == null) {
-            executionStatus = calculateExecutionStatus();
-        }
-        return executionStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ExecutionStatus calculateExecutionStatus() {
@@ -73,110 +73,106 @@ public class ScenarioModel {
     }
 
     public ScenarioCaseModel getCase(int i) {
-        return scenarioCases.get(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addTag(Tag tag) {
-        tagIds.add(tag.toIdString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTags(List<Tag> tags) {
-        for (Tag tag : tags) {
-            addTag(tag);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void addParameterNames(String... params) {
-        explicitParameters.addAll(Arrays.asList(params));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void setExplicitParameters(List<String> params) {
-        explicitParameters.clear();
-        explicitParameters.addAll(params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExplicitParameters() {
-        return Collections.unmodifiableList(explicitParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ScenarioCaseModel> getScenarioCases() {
-        return scenarioCases;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getTagIds() {
-        return Lists.newArrayList(tagIds);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCasesAsTable() {
-        return casesAsTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCasesAsTable(boolean casesAsTable) {
-        this.casesAsTable = casesAsTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clearCases() {
-        scenarioCases.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDurationInNanos() {
-        return durationInNanos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDurationInNanos(long durationInNanos) {
-        this.durationInNanos = durationInNanos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDurationInNanos(long durationInNanosDelta) {
-        this.durationInNanos += durationInNanosDelta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDerivedParameters(Collection<String> parameters) {
-        this.derivedParameters.clear();
-        this.derivedParameters.addAll(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDerivedParameter(String parameterName) {
-        this.derivedParameters.add(parameterName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getDerivedParameters() {
-        return Collections.unmodifiableList(derivedParameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClassName(String className) {
-        this.className = className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTestMethodName() {
-        return testMethodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTestMethodName(String testMethodName) {
-        this.testMethodName = testMethodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTagIds(Set<String> tagIds) {
-        this.tagIds = tagIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExtendedDescription(String extendedDescription) {
-        this.extendedDescription = extendedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExtendedDescription() {
-        return extendedDescription;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

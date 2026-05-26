@@ -46,15 +46,16 @@ import java.util.Stack;
 
 public class ScenarioModelBuilder implements ScenarioListener {
 
-    private static final Set<String> STACK_TRACE_FILTER = ImmutableSet
-        .of("sun.reflect", "com.tngtech.jgiven.impl.intercept",
-            "$$EnhancerByCGLIB$$",
-            "java.lang.reflect", "net.sf.cglib.proxy", "com.sun.proxy");
+    private static final Set<String> STACK_TRACE_FILTER = ImmutableSet.of("sun.reflect", "com.tngtech.jgiven.impl.intercept", "$$EnhancerByCGLIB$$", "java.lang.reflect", "net.sf.cglib.proxy", "com.sun.proxy");
+
     private static final boolean FILTER_STACK_TRACE = Config.config().filterStackTrace();
 
     private ScenarioModel scenarioModel;
+
     private ScenarioCaseModel scenarioCaseModel;
+
     private StepModel currentStep;
+
     private final Stack<StepModel> parentSteps = new Stack<>();
 
     private final SentenceBuilder sentenceBuilder = new SentenceBuilder();
@@ -64,63 +65,32 @@ public class ScenarioModelBuilder implements ScenarioListener {
     private AbstractJGivenConfiguration configuration = new DefaultConfiguration();
 
     private ReportModel reportModel;
+
     private TagCreator tagCreator;
 
     public void setReportModel(ReportModel reportModel) {
-        this.reportModel = reportModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Stack<Integer> discrepancyOnLayer = new Stack<>();
 
     @Override
     public void scenarioStarted(String description) {
-        scenarioStartedNanos = System.nanoTime();
-        String readableDescription = description;
-
-        if (description.contains("_")) {
-            readableDescription = description.replace('_', ' ');
-        } else if (!description.contains(" ")) {
-            readableDescription = WordUtil.camelCaseToCapitalizedReadableText(description);
-        }
-
-        scenarioCaseModel = new ScenarioCaseModel();
-
-        scenarioModel = new ScenarioModel();
-        scenarioModel.addCase(scenarioCaseModel);
-        scenarioModel.setDescription(readableDescription);
-        this.tagCreator = new TagCreator(configuration);
-        discrepancyOnLayer.push(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void scenarioStarted(Class<?> testClass, Method method, List<NamedArgument> namedArguments) {
-        readConfiguration(testClass);
-        readAnnotations(testClass, method);
-        scenarioModel.setClassName(testClass.getName());
-        setParameterNames(getNames(namedArguments));
-
-        // must come at last
-        setMethodName(method.getName());
-
-        ParameterFormattingUtil parameterFormattingUtil = new ParameterFormattingUtil(configuration);
-        List<ObjectFormatter<?>> formatter =
-            parameterFormattingUtil.getFormatter(method.getParameterTypes(), getNames(namedArguments),
-                method.getParameterAnnotations());
-
-        setArguments(parameterFormattingUtil.toStringList(formatter, getValues(namedArguments)));
-        setCaseDescription(testClass, method, namedArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void addStepMethod(Method paramMethod, List<NamedArgument> arguments, InvocationMode mode,
-                               boolean hasNestedSteps) {
+    private void addStepMethod(Method paramMethod, List<NamedArgument> arguments, InvocationMode mode, boolean hasNestedSteps) {
         StepModel stepModel = createStepModel(paramMethod, arguments, mode);
-
         if (parentSteps.empty()) {
             getCurrentScenarioCase().addStep(stepModel);
         } else {
             parentSteps.peek().addNestedStep(stepModel);
         }
-
         if (hasNestedSteps) {
             parentSteps.push(stepModel);
             discrepancyOnLayer.push(0);
@@ -129,36 +99,10 @@ public class ScenarioModelBuilder implements ScenarioListener {
     }
 
     StepModel createStepModel(Method paramMethod, List<NamedArgument> arguments, InvocationMode mode) {
-        StepModel stepModel = new StepModel();
-
-        stepModel.setName(getDescription(paramMethod));
-
-        ExtendedDescription extendedDescriptionAnnotation = paramMethod.getAnnotation(ExtendedDescription.class);
-        if (extendedDescriptionAnnotation != null) {
-            stepModel.setExtendedDescription(extendedDescriptionAnnotation.value());
-        }
-
-        List<NamedArgument> nonHiddenArguments =
-            filterHiddenArguments(arguments, paramMethod.getParameterAnnotations());
-
-        ParameterFormattingUtil parameterFormattingUtil = new ParameterFormattingUtil(configuration);
-        List<ObjectFormatter<?>> formatters =
-            parameterFormattingUtil.getFormatter(paramMethod.getParameterTypes(), getNames(arguments),
-                paramMethod.getParameterAnnotations());
-
-        new StepFormatter(stepModel.getName(), nonHiddenArguments, formatters).buildFormattedWords()
-            .forEach(sentenceBuilder::addWord);
-
-        stepModel.setWords(sentenceBuilder.getWords());
-
-        sentenceBuilder.clear();
-
-        stepModel.setStatus(mode.toStepStatus());
-        return stepModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private List<NamedArgument> filterHiddenArguments(List<NamedArgument> arguments,
-                                                      Annotation[][] parameterAnnotations) {
+    private List<NamedArgument> filterHiddenArguments(List<NamedArgument> arguments, Annotation[][] parameterAnnotations) {
         List<NamedArgument> result = Lists.newArrayList();
         for (int i = 0; i < parameterAnnotations.length; i++) {
             if (!AnnotationUtil.isHidden(parameterAnnotations[i])) {
@@ -170,7 +114,7 @@ public class ScenarioModelBuilder implements ScenarioListener {
 
     @Override
     public void introWordAdded(String value) {
-        sentenceBuilder.addIntroWord(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addToSentence(String value, boolean joinToPreviousWord, boolean joinToNextWord) {
@@ -185,23 +129,18 @@ public class ScenarioModelBuilder implements ScenarioListener {
         if (arguments == null || arguments.size() != 1) {
             throw new JGivenWrongUsageException("A step comment method must have exactly one parameter.");
         }
-
         if (!(arguments.get(0).getValue() instanceof String)) {
             throw new JGivenWrongUsageException("The step comment method parameter must be a string.");
         }
-
         if (currentStep == null) {
-            throw new JGivenWrongUsageException("A step comment must be added after the corresponding step, "
-                + "but no step has been executed yet.");
+            throw new JGivenWrongUsageException("A step comment must be added after the corresponding step, " + "but no step has been executed yet.");
         }
-
         stepCommentUpdated((String) arguments.get(0).getValue());
     }
 
-
     @Override
     public void stepCommentUpdated(String comment) {
-        currentStep.setComment(comment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ScenarioCaseModel getCurrentScenarioCase() {
@@ -226,36 +165,20 @@ public class ScenarioModelBuilder implements ScenarioListener {
     }
 
     @Override
-    public void stepMethodInvoked(Method method, List<NamedArgument> arguments, InvocationMode mode,
-                                  boolean hasNestedSteps) {
-        if (method.isAnnotationPresent(IntroWord.class)) {
-            introWordAdded(getDescription(method));
-            incrementDiscrepancy();
-        } else if (method.isAnnotationPresent(FillerWord.class)) {
-            FillerWord fillerWord = method.getAnnotation(FillerWord.class);
-            addToSentence(getDescription(method), fillerWord.joinToPreviousWord(), fillerWord.joinToNextWord());
-            incrementDiscrepancy();
-        } else if (method.isAnnotationPresent(StepComment.class)) {
-            addStepComment(arguments);
-            incrementDiscrepancy();
-        } else {
-            addTags(method.getAnnotations());
-            addTags(method.getDeclaringClass().getAnnotations());
-
-            addStepMethod(method, arguments, mode, hasNestedSteps);
-        }
+    public void stepMethodInvoked(Method method, List<NamedArgument> arguments, InvocationMode mode, boolean hasNestedSteps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethodName(String methodName) {
-        scenarioModel.setTestMethodName(methodName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setArguments(List<String> arguments) {
-        scenarioCaseModel.setExplicitArguments(arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParameterNames(List<String> parameterNames) {
-        scenarioModel.setExplicitParameters(removeUnderlines(parameterNames));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<String> removeUnderlines(List<String> parameterNames) {
@@ -270,18 +193,16 @@ public class ScenarioModelBuilder implements ScenarioListener {
         if (paramMethod.isAnnotationPresent(Hidden.class)) {
             return "";
         }
-
         Description description = paramMethod.getAnnotation(Description.class);
         if (description != null) {
             return description.value();
         }
-
         As as = paramMethod.getAnnotation(As.class);
         return getAsProvider(as).as(as, paramMethod);
     }
 
     public void setStatus(ExecutionStatus status) {
-        scenarioCaseModel.setStatus(status);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setException(Throwable throwable) {
@@ -292,9 +213,7 @@ public class ScenarioModelBuilder implements ScenarioListener {
     private List<String> getStackTrace(Throwable exception, boolean filterStackTrace) {
         StackTraceElement[] stackTraceElements = exception.getStackTrace();
         ArrayList<String> stackTrace = new ArrayList<>(stackTraceElements.length);
-
-        outer:
-        for (StackTraceElement element : stackTraceElements) {
+        outer: for (StackTraceElement element : stackTraceElements) {
             if (filterStackTrace) {
                 for (String filter : STACK_TRACE_FILTER) {
                     if (element.getClassName().contains(filter)) {
@@ -309,51 +228,24 @@ public class ScenarioModelBuilder implements ScenarioListener {
 
     @Override
     public void stepMethodFailed(Throwable t) {
-        if (currentStep != null) {
-            currentStep.setStatus(StepStatus.FAILED);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stepMethodAborted(Throwable t) {
-        if (currentStep != null) {
-            currentStep.setStatus(StepStatus.ABORTED);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stepMethodFinished(long durationInNanos, boolean hasNestedSteps) {
-        if (hasNestedSteps && !parentSteps.isEmpty()) {
-            currentStep = parentSteps.peek();
-        }
-
-        if (currentStep != null) {
-            if (discrepancyOnLayer.empty() || discrepancyOnLayer.peek() == 0) {
-                currentStep.setDurationInNanos(durationInNanos);
-            }
-            if (hasNestedSteps) {
-                if (currentStep.getStatus() != StepStatus.FAILED) {
-                    currentStep.setStatus(getStatusFromNestedSteps(currentStep.getNestedSteps()));
-                }
-                parentSteps.pop();
-                discrepancyOnLayer.pop();
-            }
-        }
-
-        if (!hasNestedSteps && !parentSteps.isEmpty()) {
-            currentStep = parentSteps.peek();
-        }
-
-        decrementDiscrepancy();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private StepStatus getStatusFromNestedSteps(List<StepModel> nestedSteps) {
         StepStatus status = StepStatus.PASSED;
         for (StepModel nestedModel : nestedSteps) {
             StepStatus nestedStatus = nestedModel.getStatus();
-
-            switch (nestedStatus) {
+            switch(nestedStatus) {
                 case FAILED:
                     return StepStatus.FAILED;
                 case PENDING:
@@ -367,25 +259,21 @@ public class ScenarioModelBuilder implements ScenarioListener {
 
     @Override
     public void scenarioFailed(Throwable e) {
-        setStatus(ExecutionStatus.FAILED);
-        setException(e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void scenarioAborted(Throwable e){
-        setStatus(ExecutionStatus.ABORTED);
-        setException(e);
+    public void scenarioAborted(Throwable e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setCaseDescription(Class<?> testClass, Method method, List<NamedArgument> namedArguments) {
-
         CaseAs annotation = null;
         if (method.isAnnotationPresent(CaseAs.class)) {
             annotation = method.getAnnotation(CaseAs.class);
         } else if (testClass.isAnnotationPresent(CaseAs.class)) {
             annotation = testClass.getAnnotation(CaseAs.class);
         }
-
         if (annotation != null) {
             CaseAsProvider caseDescriptionProvider = ReflectionUtil.newInstance(annotation.provider());
             String value = annotation.value();
@@ -423,21 +311,18 @@ public class ScenarioModelBuilder implements ScenarioListener {
     private void readAnnotations(Class<?> testClass, Method method) {
         String scenarioDescription = evaluateMethodForDescription(method);
         scenarioStarted(scenarioDescription);
-
         if (method.isAnnotationPresent(ExtendedDescription.class)) {
             scenarioModel.setExtendedDescription(method.getAnnotation(ExtendedDescription.class).value());
         }
-
-        if (method.isAnnotationPresent(Pending.class)
-            || method.getDeclaringClass().isAnnotationPresent(Pending.class)) {
+        if (method.isAnnotationPresent(Pending.class) || method.getDeclaringClass().isAnnotationPresent(Pending.class)) {
             scenarioCaseModel.setStatus(ExecutionStatus.SCENARIO_PENDING);
         }
-
         if (scenarioCaseModel.getCaseNr() == 1) {
             addTags(testClass.getAnnotations());
             addTags(method.getAnnotations());
         }
     }
+
     private String evaluateMethodForDescription(Method method) {
         if (method.isAnnotationPresent(Description.class)) {
             return method.getAnnotation(Description.class).value();
@@ -449,53 +334,33 @@ public class ScenarioModelBuilder implements ScenarioListener {
 
     @Override
     public void scenarioFinished() {
-        AssertionUtil.assertTrue(scenarioStartedNanos > 0, "Scenario has no start time");
-        long durationInNanos = System.nanoTime() - scenarioStartedNanos;
-        scenarioCaseModel.setDurationInNanos(durationInNanos);
-        scenarioModel.addDurationInNanos(durationInNanos);
-        reportModel.addScenarioModelOrMergeWithExistingOne(scenarioModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void attachmentAdded(Attachment attachment) {
-        currentStep.addAttachment(attachment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void extendedDescriptionUpdated(String extendedDescription) {
-        currentStep.setExtendedDescription(extendedDescription);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stepNameUpdated(String newStepName) {
-        List<Word> newWords = Lists.newArrayList();
-
-        for (Word word : currentStep.getWords()) {
-            if (word.isIntroWord()) {
-                newWords.add(word);
-            }
-        }
-
-        newWords.add(new Word(newStepName));
-
-        currentStep.setWords(newWords);
-        currentStep.setName(newStepName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sectionAdded(String sectionTitle) {
-        StepModel stepModel = new StepModel();
-        stepModel.setName(sectionTitle);
-        stepModel.addWords(new Word(sectionTitle));
-        stepModel.setIsSectionTitle(true);
-        getCurrentScenarioCase().addStep(stepModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void tagAdded(Class<? extends Annotation> annotationClass, String... values) {
-        addTags(tagCreator.toTags(annotationClass, values));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private void addTags(Annotation... annotations) {
         for (Annotation annotation : annotations) {
@@ -507,33 +372,29 @@ public class ScenarioModelBuilder implements ScenarioListener {
         if (tags.isEmpty()) {
             return;
         }
-
         if (reportModel != null) {
             this.reportModel.addTags(tags.getDeclaredTags());
             //The report model needs to declare the parent tags in a tag map, or the tags cannot be displayed.
             this.reportModel.addTags(tags.getAncestors());
         }
-
         if (scenarioModel != null) {
             this.scenarioModel.addTags(tags.getDeclaredTags());
         }
     }
 
     public ReportModel getReportModel() {
-        return reportModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioModel getScenarioModel() {
-        return scenarioModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ScenarioCaseModel getScenarioCaseModel() {
-        return scenarioCaseModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AsProvider getAsProvider(As as) {
-        return as != null
-            ? ReflectionUtil.newInstance(as.provider())
-            : configuration.getAsProvider();
+        return as != null ? ReflectionUtil.newInstance(as.provider()) : configuration.getAsProvider();
     }
 }

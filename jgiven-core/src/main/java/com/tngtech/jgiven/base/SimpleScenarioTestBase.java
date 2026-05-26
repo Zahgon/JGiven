@@ -5,7 +5,7 @@ import com.tngtech.jgiven.impl.Scenario;
 
 /**
  * ScenarioTest that only takes a single type parameter that is
- * used for all three step definition types. 
+ * used for all three step definition types.
  * Useful for simple scenarios where multiple classes for step definitions offer no benefit.
  * This class is typically not directly used by end users,
  * but instead test-framework-specific classes for JUnit or TestNG
@@ -13,10 +13,8 @@ import com.tngtech.jgiven.impl.Scenario;
 public abstract class SimpleScenarioTestBase<STEPS> extends ScenarioTestBase<STEPS, STEPS, STEPS> {
 
     @Override
-    @SuppressWarnings( { "serial", "unchecked" } )
+    @SuppressWarnings({ "serial", "unchecked" })
     protected Scenario<STEPS, STEPS, STEPS> createScenario() {
-        Class<STEPS> stepsClass = (Class<STEPS>) new TypeToken<STEPS>( getClass() ) {}.getRawType();
-        return Scenario.create( stepsClass );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

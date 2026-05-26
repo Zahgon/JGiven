@@ -2,7 +2,6 @@ package com.tngtech.jgiven.integration.spring;
 
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
-
 import com.tngtech.jgiven.junit.ScenarioTest;
 
 /**
@@ -17,11 +16,10 @@ import com.tngtech.jgiven.junit.ScenarioTest;
  *
  * @since 0.8.0
  */
-public class SpringScenarioTest<GIVEN, WHEN, THEN> extends
-        ScenarioTest<GIVEN, WHEN, THEN> implements BeanFactoryAware {
+public class SpringScenarioTest<GIVEN, WHEN, THEN> extends ScenarioTest<GIVEN, WHEN, THEN> implements BeanFactoryAware {
 
     @Override
-    public void setBeanFactory( BeanFactory beanFactory ) {
-        getScenario().setStageCreator( beanFactory.getBean( SpringStageCreator.class ) );
+    public void setBeanFactory(BeanFactory beanFactory) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

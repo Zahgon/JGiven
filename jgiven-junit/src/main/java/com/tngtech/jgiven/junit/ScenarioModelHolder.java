@@ -1,7 +1,6 @@
 package com.tngtech.jgiven.junit;
 
 import java.util.Map;
-
 import com.google.common.collect.Maps;
 import com.tngtech.jgiven.report.model.ReportModel;
 
@@ -16,7 +15,7 @@ public class ScenarioModelHolder {
     private final Map<String, ReportModel> reportModels = Maps.newHashMap();
 
     public static ScenarioModelHolder getInstance() {
-        return instance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -26,29 +25,14 @@ public class ScenarioModelHolder {
      * @param testClass the test class to get the report model for
      * @return the report model for the given test class
      */
-    public ReportModel getReportModel( Class<?> testClass ) {
-        synchronized( reportModels ) {
-            ReportModel reportModel = reportModels.get( testClass.getCanonicalName() );
-
-            if( reportModel == null ) {
-                reportModel = new ReportModel();
-                reportModel.setTestClass( testClass );
-
-                reportModels.put( testClass.getCanonicalName(), reportModel );
-            }
-
-            return reportModel;
-        }
+    public ReportModel getReportModel(Class<?> testClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the {@link com.tngtech.jgiven.report.model.ReportModel} for the given test class and removes it.
      */
-    public ReportModel getAndRemoveReportModel( Class<?> testClass ) {
-        synchronized( reportModels ) {
-            ReportModel reportModel = reportModels.get( testClass.getCanonicalName() );
-            reportModels.remove( testClass.getCanonicalName() );
-            return reportModel;
-        }
+    public ReportModel getAndRemoveReportModel(Class<?> testClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

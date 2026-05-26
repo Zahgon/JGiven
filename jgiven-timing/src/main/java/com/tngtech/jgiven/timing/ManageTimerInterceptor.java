@@ -11,6 +11,7 @@ import net.bytebuddy.implementation.bind.annotation.SuperCall;
  * of the test framework lifecycle.
  */
 public class ManageTimerInterceptor {
+
     /**
      * Helper object for seeing if current method was the first one to call finish on the scenario,
      * so we can stop the timer at the very last step.
@@ -51,16 +52,11 @@ public class ManageTimerInterceptor {
         boolean wasMethodTheFirstToCallFinish = getTraceOfCalls();
         Object toBeReturned = callable.call();
         attemptToStopTimer(wasMethodTheFirstToCallFinish);
-
         return toBeReturned;
     }
 
     @RuntimeType
     public static Object intercept(@Origin Method method, @SuperCall Callable<?> callable) throws Exception {
-        if (method.getName().contains("initialize")) {
-            return manageTimerInitialization(callable);
-        }
-
-        return manageTimerPrinting(callable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

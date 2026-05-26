@@ -6,7 +6,7 @@ package com.tngtech.jgiven.format;
 public class PrintfFormatter implements ArgumentFormatter<Object> {
 
     @Override
-    public String format( Object o, String... args ) {
-        return String.format( args[0], o );
+    public String format(Object o, String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

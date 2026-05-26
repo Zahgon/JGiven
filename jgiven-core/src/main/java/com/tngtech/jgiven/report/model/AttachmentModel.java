@@ -1,10 +1,15 @@
 package com.tngtech.jgiven.report.model;
 
 public class AttachmentModel {
+
     private String title;
+
     private String value;
+
     private String fileName;
+
     private String mediaType;
+
     private boolean binary;
 
     /**
@@ -15,51 +20,50 @@ public class AttachmentModel {
     private Boolean showDirectly;
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue( String value ) {
-        this.value = value;
+    public void setValue(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMediaType() {
-        return mediaType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setMediaType( String mimeType ) {
-        this.mediaType = mimeType;
+    public void setMediaType(String mimeType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFileName() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setFileName( String fileName ) {
-        this.fileName = fileName;
+    public void setFileName(String fileName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setTitle( String title ) {
-        this.title = title;
+    public void setTitle(String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setIsBinary( boolean isBinary ) {
-        this.binary = isBinary;
+    public void setIsBinary(boolean isBinary) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBinary() {
-        return binary;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setShowDirectly( boolean showDirectly ) {
-        this.showDirectly = showDirectly ? true : null;
+    public void setShowDirectly(boolean showDirectly) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isShowDirectly() {
-        return showDirectly != null && showDirectly == true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

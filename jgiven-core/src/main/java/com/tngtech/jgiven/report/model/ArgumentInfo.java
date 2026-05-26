@@ -3,13 +3,13 @@ package com.tngtech.jgiven.report.model;
 import com.google.common.base.Objects;
 
 public class ArgumentInfo {
+
     /**
      * In case this word can be replaced by a parameter name,
      * e.g. for data tables, this value is set, otherwise it is {@code null}.
      * The parameter name is in general taken from scenario parameters.
      * In case of a derived parameter the parameter name is actually equal to the
      * argumentName.
-     *
      */
     private String parameterName;
 
@@ -31,8 +31,8 @@ public class ArgumentInfo {
      */
     private DataTable dataTable;
 
-    public void setParameterName( String parameterName ) {
-        this.parameterName = parameterName;
+    public void setParameterName(String parameterName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,67 +40,51 @@ public class ArgumentInfo {
      * @return the parameter name if there is one
      */
     public String getParameterName() {
-        if( parameterName == null ) {
-            throw new NullPointerException( "Argument has no parameter name" );
-        }
-        return parameterName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return whether this is argument is a parameter or not
      */
     public boolean isParameter() {
-        return parameterName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setArgumentName( String argumentName ) {
-        this.argumentName = argumentName;
+    public void setArgumentName(String argumentName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getArgumentName() {
-        return argumentName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setFormattedValue( String formattedValue ) {
-        this.formattedValue = formattedValue;
+    public void setFormattedValue(String formattedValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormattedValue() {
-        return formattedValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setDataTable( DataTable dataTable) {
-        this.dataTable = dataTable;
+    public void setDataTable(DataTable dataTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataTable getDataTable() {
-        return dataTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDataTable() {
-        return dataTable != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode( parameterName, argumentName, dataTable );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals( Object obj ) {
-        if( this == obj ) {
-            return true;
-        }
-        if( obj == null ) {
-            return false;
-        }
-        if( getClass() != obj.getClass() ) {
-            return false;
-        }
-        ArgumentInfo other = (ArgumentInfo) obj;
-        return Objects.equal( parameterName, other.parameterName )
-                && Objects.equal( argumentName, other.argumentName )
-                && Objects.equal( dataTable, other.dataTable );
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

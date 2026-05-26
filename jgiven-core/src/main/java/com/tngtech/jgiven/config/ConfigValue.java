@@ -1,22 +1,13 @@
 package com.tngtech.jgiven.config;
 
 /**
- * Represents a configuration value 
+ * Represents a configuration value
  */
 public enum ConfigValue {
-    TRUE,
-    FALSE,
-    AUTO;
 
-    public static ConfigValue fromString( String value ) {
-        if( "false".equalsIgnoreCase( value ) ) {
-            return FALSE;
-        }
+    TRUE, FALSE, AUTO;
 
-        if( "true".equalsIgnoreCase( value ) ) {
-            return TRUE;
-        }
-
-        return AUTO;
+    public static ConfigValue fromString(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,7 +4,6 @@ import com.google.common.reflect.TypeToken;
 import com.tngtech.jgiven.impl.Scenario;
 import com.tngtech.jgiven.impl.ScenarioBase;
 import com.tngtech.jgiven.integration.CanWire;
-
 import java.util.concurrent.Callable;
 
 /**
@@ -14,25 +13,21 @@ import java.util.concurrent.Callable;
  */
 public abstract class ScenarioTestBase<GIVEN, WHEN, THEN> {
 
-    @SuppressWarnings( { "serial", "unchecked" } )
+    @SuppressWarnings({ "serial", "unchecked" })
     protected Scenario<GIVEN, WHEN, THEN> createScenario() {
-        Class<GIVEN> givenClass = (Class<GIVEN>) new TypeToken<GIVEN>( getClass() ) {}.getRawType();
-        Class<WHEN> whenClass = (Class<WHEN>) new TypeToken<WHEN>( getClass() ) {}.getRawType();
-        Class<THEN> thenClass = (Class<THEN>) new TypeToken<THEN>( getClass() ) {}.getRawType();
-
-        return new Scenario<GIVEN, WHEN, THEN>( givenClass, whenClass, thenClass );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GIVEN given() {
-        return getScenario().given();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public WHEN when() {
-        return getScenario().when();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public THEN then() {
-        return getScenario().then();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,12 +39,12 @@ public abstract class ScenarioTestBase<GIVEN, WHEN, THEN> {
      * @param sectionTitle the title of the section
      * @since 0.11.0
      */
-    public void section( String sectionTitle ) {
-        getScenario().section( sectionTitle );
+    public void section(String sectionTitle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void wireSteps( CanWire canWire ) {
-        getScenario().wireSteps( canWire );
+    public void wireSteps(CanWire canWire) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,8 +52,8 @@ public abstract class ScenarioTestBase<GIVEN, WHEN, THEN> {
      * @param stageClass the class with the step definitions
      * @return a new instance of the given class enhanced by JGiven
      */
-    public <T> T addStage( Class<T> stageClass ) {
-        return getScenario().addStage( stageClass );
+    public <T> T addStage(Class<T> stageClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +62,6 @@ public abstract class ScenarioTestBase<GIVEN, WHEN, THEN> {
     public abstract Scenario<GIVEN, WHEN, THEN> getScenario();
 
     public Scenario<GIVEN, WHEN, THEN> createNewScenario() {
-        return createScenario();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

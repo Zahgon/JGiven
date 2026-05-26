@@ -15,9 +15,6 @@ public class JsonModelTraverser {
      * @param handler         the handler to be invoked for each file
      */
     public void traverseModels(File sourceDirectory, ReportModelFileHandler handler) {
-        StreamSupport.stream(Files.fileTraverser().breadthFirst(sourceDirectory).spliterator(), false)
-                .filter(input -> input.getName().endsWith(".json"))
-                .map(file -> new ReportModelFile(file, new ScenarioJsonReader().apply(file)))
-                .forEach(handler::handleReportModel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

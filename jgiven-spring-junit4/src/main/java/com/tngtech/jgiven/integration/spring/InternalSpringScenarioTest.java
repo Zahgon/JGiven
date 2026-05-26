@@ -6,7 +6,6 @@ import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.BeanFactoryAware;
 import org.springframework.test.context.junit4.rules.SpringClassRule;
 import org.springframework.test.context.junit4.rules.SpringMethodRule;
-
 import com.tngtech.jgiven.base.ScenarioTestBase;
 import com.tngtech.jgiven.impl.ScenarioExecutor;
 import com.tngtech.jgiven.impl.StageCreator;
@@ -34,6 +33,6 @@ public abstract class InternalSpringScenarioTest<GIVEN, WHEN, THEN> extends Scen
     }
 
     public void setBeanFactory(BeanFactory beanFactory) {
-        this.getScenario().getExecutor().setStageCreator((StageCreator) beanFactory.getBean( SpringStageCreator.class ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

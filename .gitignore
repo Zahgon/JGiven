@@ -19,3 +19,8 @@ out
 
 generatedSrc
 .vscode
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -6,6 +6,7 @@ import com.google.common.base.Objects;
  * Represents a part of a step.
  */
 public class Word {
+
     /**
      * The string representation of this word formatted with the default string formatter.
      */
@@ -35,116 +36,94 @@ public class Word {
      */
     private Boolean isDifferent;
 
-    public Word() {}
-
-    public Word( String value ) {
-        this.setValue( value );
+    public Word() {
     }
 
-    public Word( String value, boolean isIntroWord ) {
-        this.setValue( value );
-        this.setIntroWord( isIntroWord );
+    public Word(String value) {
+        this.setValue(value);
     }
 
-    public static Word argWord( String argumentName, String value, String formattedValue ) {
-        Word word = new Word( value );
-        word.argumentInfo = new ArgumentInfo();
-        word.argumentInfo.setArgumentName( argumentName );
-        word.argumentInfo.setFormattedValue( formattedValue );
-        return word;
+    public Word(String value, boolean isIntroWord) {
+        this.setValue(value);
+        this.setIntroWord(isIntroWord);
     }
 
-    public static Word argWord( String argumentName, String value, DataTable dataTable ) {
-        Word word = new Word( value );
-        word.argumentInfo = new ArgumentInfo();
-        word.argumentInfo.setArgumentName( argumentName );
-        word.argumentInfo.setDataTable( dataTable );
-        return word;
+    public static Word argWord(String argumentName, String value, String formattedValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Word argWord(String argumentName, String value, DataTable dataTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormattedValue() {
-        if( isArg() && getArgumentInfo().getFormattedValue() != null ) {
-            return getArgumentInfo().getFormattedValue();
-        }
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Word introWord( String value ) {
-        return new Word( value, true );
+    public static Word introWord(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setValue( String name ) {
-        value = name;
+    public void setValue(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void appendWord( CharSequence word ) {
-        setValue( getValue() + " " + word );
+    public void appendWord(CharSequence word) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addPrefix( CharSequence prefix ) {
-        setValue( prefix + getValue() );
+    public void addPrefix(CharSequence prefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addSuffix( CharSequence suffix ) {
-        setValue( getValue() + suffix );
+    public void addSuffix(CharSequence suffix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isArg() {
-        return argumentInfo != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ArgumentInfo getArgumentInfo() {
-        return argumentInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode( isIntroWord(), getValue(), argumentInfo );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals( Object obj ) {
-        if( this == obj ) {
-            return true;
-        }
-        if( obj == null ) {
-            return false;
-        }
-        if( getClass() != obj.getClass() ) {
-            return false;
-        }
-        Word other = (Word) obj;
-        return Objects.equal( isIntroWord(), other.isIntroWord() ) &&
-                Objects.equal( getValue(), other.getValue() ) &&
-                Objects.equal( argumentInfo, other.argumentInfo );
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIntroWord() {
-        return isIntroWord != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setIntroWord( boolean isIntroWord ) {
-        this.isIntroWord = isIntroWord ? true : null;
+    public void setIntroWord(boolean isIntroWord) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void setIsDifferent( boolean b ) {
-        this.isDifferent = b ? true : null;
+    public void setIsDifferent(boolean b) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDifferent() {
-        return isDifferent != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDataTable() {
-        return isArg() && getArgumentInfo().isDataTable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

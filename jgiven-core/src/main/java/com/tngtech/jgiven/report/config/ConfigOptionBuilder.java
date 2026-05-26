@@ -9,14 +9,13 @@ public class ConfigOptionBuilder {
 
     private ConfigOption co;
 
-    public ConfigOptionBuilder( String longName ) {
+    public ConfigOptionBuilder(String longName) {
         co = new ConfigOption();
-        co.setLongName( longName );
+        co.setLongName(longName);
     }
 
-    public ConfigOptionBuilder setShortName( String shortName ) {
-        co.setShortName( shortName );
-        return this;
+    public ConfigOptionBuilder setShortName(String shortName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -25,9 +24,8 @@ public class ConfigOptionBuilder {
      * @param commandLineOption specification of the command line options
      * @param converter how to convert your String value to a castable Object
      */
-    public ConfigOptionBuilder setCommandLineOptionWithArgument( CommandLineOption commandLineOption, StringConverter converter ) {
-        co.setCommandLineOption( commandLineOption );
-        return setStringConverter( converter );
+    public ConfigOptionBuilder setCommandLineOptionWithArgument(CommandLineOption commandLineOption, StringConverter converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -36,59 +34,44 @@ public class ConfigOptionBuilder {
      * @param commandLineOption specification of the command line options
      * @param value the value that is going to be inserted into the map instead of the argument
      */
-    public ConfigOptionBuilder setCommandLineOptionWithoutArgument( CommandLineOption commandLineOption, Object value ) {
-        co.setCommandLineOption( commandLineOption );
-        co.setValue( value );
-        return this;
+    public ConfigOptionBuilder setCommandLineOptionWithoutArgument(CommandLineOption commandLineOption, Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ConfigOptionBuilder setPropertyString( String propertyString, StringConverter converter ) {
-        co.setPropertyString( propertyString );
-        co.setConverter( converter );
-        co.setHasArgument( true ); // TODO check if there are properties without arguments
-        return this;
+    public ConfigOptionBuilder setPropertyString(String propertyString, StringConverter converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ConfigOptionBuilder setEnvironmentString( String envString, StringConverter converter ) {
-        co.setEnvString( envString );
-        co.setConverter( converter );
-        co.setHasArgument( true );
-        return this;
+    public ConfigOptionBuilder setEnvironmentString(String envString, StringConverter converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public ConfigOptionBuilder setDescription( String description ) {
-        co.setDescription( description );
-        return this;
+    public ConfigOptionBuilder setDescription(String description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * if the option is optional, you don't have to use it
      */
     public ConfigOptionBuilder setOptional() {
-        co.setOptional( true );
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * if you have a default, it's automatically optional
      */
-    public ConfigOptionBuilder setDefaultWith( Object defaultValue ) {
-        co.setHasDefault( true );
-        co.setValue( defaultValue );
-        return setOptional();
+    public ConfigOptionBuilder setDefaultWith(Object defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * if you want to convert some string to an object, you have an argument to parse
      */
-    public ConfigOptionBuilder setStringConverter( StringConverter converter ) {
-        co.setConverter( converter );
-        co.setHasArgument( true );
-        return this;
+    public ConfigOptionBuilder setStringConverter(StringConverter converter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ConfigOption build() {
-        return co;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

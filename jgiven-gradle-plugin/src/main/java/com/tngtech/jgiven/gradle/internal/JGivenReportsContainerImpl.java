@@ -16,72 +16,62 @@ import org.gradle.internal.instantiation.InstanceGenerator;
 import org.gradle.internal.instantiation.InstantiatorFactory;
 import org.gradle.internal.service.ServiceRegistry;
 import org.gradle.util.internal.ConfigureUtil;
-
 import javax.inject.Inject;
 import java.util.Map;
-
 import static org.gradle.api.internal.CollectionCallbackActionDecorator.NOOP;
 
 @NonNullApi
 public class JGivenReportsContainerImpl extends DefaultNamedDomainObjectSet<JGivenReport> implements JGivenReportsContainer {
 
     private final NamedDomainObjectSet<JGivenReport> enabled;
+
     @Inject
-    public JGivenReportsContainerImpl( Task task ) {
-        super( JGivenReport.class, locateInstantiator(task), Report::getName, NOOP);
+    public JGivenReportsContainerImpl(Task task) {
+        super(JGivenReport.class, locateInstantiator(task), Report::getName, NOOP);
         add(JGivenHtmlReportImpl.class, task);
         add(JGivenTextReportImpl.class, task);
         add(JGivenAsciiDocReportImpl.class, task);
         enabled = this.matching(element -> element.getRequired().get());
     }
 
-    @Override public JGivenHtmlReportImpl getHtml() {
-        return (JGivenHtmlReportImpl) getByName( JGivenHtmlReportImpl.NAME );
+    @Override
+    public JGivenHtmlReportImpl getHtml() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override public JGivenTextReportImpl getText() {
-        return (JGivenTextReportImpl) getByName( JGivenTextReportImpl.NAME );
+    @Override
+    public JGivenTextReportImpl getText() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JGivenAsciiDocReportImpl getAsciiDoc() {
-      return (JGivenAsciiDocReportImpl) getByName( JGivenAsciiDocReportImpl.NAME );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static InstanceGenerator locateInstantiator(Task task) {
-        ServiceRegistry projectServices = ((ProjectInternal)task.getProject()).getServices();
-        return ((InstantiatorFactory)projectServices.get(InstantiatorFactory.class)).decorateLenient(projectServices);
+        ServiceRegistry projectServices = ((ProjectInternal) task.getProject()).getServices();
+        return ((InstantiatorFactory) projectServices.get(InstantiatorFactory.class)).decorateLenient(projectServices);
     }
 
-
     protected void assertMutableCollectionContents() {
-        throw new ReportContainer.ImmutableViolationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NamedDomainObjectSet<JGivenReport> getEnabled() {
-        return this.enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ReportContainer<JGivenReport> configure(Closure cl) {
-        ConfigureUtil.configureSelf(cl, this);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     protected <N extends JGivenReport> N add(Class<N> clazz, Object... constructionArgs) {
-        N report = (N) this.getInstantiator().newInstance(clazz, constructionArgs);
-        String name = report.getName();
-        if (name.equals("enabled")) {
-            throw new InvalidUserDataException("Reports that are part of a ReportContainer cannot be named 'enabled'");
-        } else {
-            this.getStore().add(report);
-            this.index();
-            return report;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @NotNull
     public Map<String, JGivenReport> getEnabledReports() {
-        return this.getEnabled().getAsMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

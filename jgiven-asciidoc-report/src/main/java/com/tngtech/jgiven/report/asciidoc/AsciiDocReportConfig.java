@@ -20,11 +20,10 @@ public class AsciiDocReportConfig extends AbstractReportConfig {
     }
 
     public void useConfigMap(Map<String, Object> configMap) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void additionalConfigOptions(List<ConfigOption> configOptions) {
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

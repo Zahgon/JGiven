@@ -18,82 +18,68 @@ final class ScenarioStateField {
     private final Field field;
 
     private Resolution declaredResolution;
+
     private boolean required;
 
-    private ScenarioStateField( Field field ) {
+    private ScenarioStateField(Field field) {
         this.field = field;
-
-        collectAnnotations( field );
-        if( declaredResolution == null ) {
-            throw new IllegalArgumentException( "Field " + field + " has no valid annotation" );
+        collectAnnotations(field);
+        if (declaredResolution == null) {
+            throw new IllegalArgumentException("Field " + field + " has no valid annotation");
         }
     }
 
     public Field getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Return the {@link Resolution} defined for this state.
      */
     public Resolution getResolution() {
-        if( declaredResolution == Resolution.AUTO ) {
-            return typeIsTooGeneric( field.getType() ) ? Resolution.NAME : Resolution.TYPE;
-        }
-
-        return declaredResolution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns {@code true} if and only if the {@link ScenarioState#required()} option is present on this state.
      */
     public boolean isRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void collectAnnotations( Field field ) {
-        for( Annotation annotation : field.getAnnotations() ) {
-            if( declaredResolution == null ) {
-                declaredResolution = collectDeclaredResolution( annotation );
+    private void collectAnnotations(Field field) {
+        for (Annotation annotation : field.getAnnotations()) {
+            if (declaredResolution == null) {
+                declaredResolution = collectDeclaredResolution(annotation);
             }
-
-            required |= collectRequired( annotation );
+            required |= collectRequired(annotation);
         }
     }
 
-    private Resolution collectDeclaredResolution( Annotation annotation ) {
-        if( annotation instanceof ScenarioState ) {
-            return ( (ScenarioState) annotation ).resolution();
+    private Resolution collectDeclaredResolution(Annotation annotation) {
+        if (annotation instanceof ScenarioState) {
+            return ((ScenarioState) annotation).resolution();
         }
-
-        if( annotation instanceof ProvidedScenarioState ) {
-            return ( (ProvidedScenarioState) annotation ).resolution();
+        if (annotation instanceof ProvidedScenarioState) {
+            return ((ProvidedScenarioState) annotation).resolution();
         }
-
-        if( annotation instanceof ExpectedScenarioState ) {
-            return ( (ExpectedScenarioState) annotation ).resolution();
+        if (annotation instanceof ExpectedScenarioState) {
+            return ((ExpectedScenarioState) annotation).resolution();
         }
-
         return null;
     }
 
-    private boolean collectRequired( Annotation annotation ) {
-        if( annotation instanceof ScenarioState ) {
-            return ( (ScenarioState) annotation ).required();
+    private boolean collectRequired(Annotation annotation) {
+        if (annotation instanceof ScenarioState) {
+            return ((ScenarioState) annotation).required();
         }
-
-        if( annotation instanceof ExpectedScenarioState ) {
-            return ( (ExpectedScenarioState) annotation ).required();
+        if (annotation instanceof ExpectedScenarioState) {
+            return ((ExpectedScenarioState) annotation).required();
         }
-
         return false;
     }
 
-    private boolean typeIsTooGeneric( Class<?> type ) {
-        return type.isPrimitive()
-                || type.getName().startsWith( "java.lang" )
-                || type.getName().startsWith( "java.io" )
-                || type.getName().startsWith( "java.util" );
+    private boolean typeIsTooGeneric(Class<?> type) {
+        return type.isPrimitive() || type.getName().startsWith("java.lang") || type.getName().startsWith("java.io") || type.getName().startsWith("java.util");
     }
-
 }

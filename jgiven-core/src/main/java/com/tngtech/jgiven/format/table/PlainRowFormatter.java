@@ -2,7 +2,6 @@ package com.tngtech.jgiven.format.table;
 
 import java.lang.annotation.Annotation;
 import java.util.List;
-
 import com.google.common.collect.ImmutableList;
 import com.tngtech.jgiven.annotation.Table;
 import com.tngtech.jgiven.config.FormatterConfiguration;
@@ -19,24 +18,23 @@ import com.tngtech.jgiven.impl.format.ParameterFormattingUtil;
 public class PlainRowFormatter extends RowFormatter {
 
     private final String columnHeader;
+
     private final ObjectFormatter objectFormatter;
 
-    public PlainRowFormatter( Class<?> type, Table tableAnnotation, String columnHeader, Annotation[] annotations,
-            FormatterConfiguration configuration, ObjectFormatter objectFormatter ) {
+    public PlainRowFormatter(Class<?> type, Table tableAnnotation, String columnHeader, Annotation[] annotations, FormatterConfiguration configuration, ObjectFormatter objectFormatter) {
         this.columnHeader = columnHeader;
-        ParameterFormattingUtil formattingUtil = new ParameterFormattingUtil( configuration );
-
+        ParameterFormattingUtil formattingUtil = new ParameterFormattingUtil(configuration);
         this.objectFormatter = objectFormatter;
     }
 
     @Override
     public List<String> header() {
-        return ImmutableList.of( columnHeader );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<String> formatRow( Object object ) {
-        return ImmutableList.of( objectFormatter.format( object ) );
+    public List<String> formatRow(Object object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,11 +44,10 @@ public class PlainRowFormatter extends RowFormatter {
      * @since 0.10.0
      */
     public static class Factory implements RowFormatterFactory {
+
         @Override
-        public RowFormatter create( Class<?> parameterType, String parameterName, Table tableAnnotation,
-                Annotation[] annotations,
-                FormatterConfiguration configuration, ObjectFormatter<?> objectFormatter ) {
-            return new PlainRowFormatter( parameterType, tableAnnotation, parameterName, annotations, configuration, objectFormatter );
+        public RowFormatter create(Class<?> parameterType, String parameterName, Table tableAnnotation, Annotation[] annotations, FormatterConfiguration configuration, ObjectFormatter<?> objectFormatter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -5,11 +5,10 @@ import com.tngtech.jgiven.impl.ScenarioBase;
 public class StandaloneScenarioRule extends JGivenMethodRule {
 
     public StandaloneScenarioRule() {
-        super( new ScenarioBase() );
+        super(new ScenarioBase());
     }
 
-    public <T> T addStage( Class<T> stepsClass ) {
-        return scenario.addStage( stepsClass );
+    public <T> T addStage(Class<T> stepsClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

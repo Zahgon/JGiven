@@ -10,13 +10,12 @@ public class HelloController {
     private final HelloService service;
 
     @Autowired
-    public HelloController( HelloService service ) {
+    public HelloController(HelloService service) {
         this.service = service;
     }
 
-    @RequestMapping( "/" )
+    @RequestMapping("/")
     public String index() {
-        return service.greeting();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

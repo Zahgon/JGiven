@@ -20,7 +20,8 @@ public class JGivenReportMojo extends AbstractMojo {
 
     public static final String JGIVEN = "JGiven ";
 
-    public JGivenReportMojo(){}
+    public JGivenReportMojo() {
+    }
 
     public JGivenReportMojo(File buildDirectory, File outputDirectory, File sourceDirectory, File customCssFile, File customJsFile, String format, String title, boolean excludeEmptyScenarios, boolean thumbnailsAreShown) {
         this.buildDirectory = buildDirectory;
@@ -36,6 +37,7 @@ public class JGivenReportMojo extends AbstractMojo {
 
     @Parameter(defaultValue = "${project.build.directory}", readonly = true, required = true)
     private File buildDirectory;
+
     /**
      * Directory where the reports are generated to
      */
@@ -87,68 +89,14 @@ public class JGivenReportMojo extends AbstractMojo {
 
     @Override
     public void execute() throws MojoExecutionException {
-        var parsedFormat = ReportGenerator.Format.fromStringOrNull(format);
-        selectOutputDirectory(parsedFormat);
-        try {
-            if (!outputDirectory.exists() && !outputDirectory.mkdirs()) {
-                throw new MojoExecutionException("Error while trying to create output directory " + outputDirectory);
-            }
-            getLog().info(JGIVEN + parsedFormat + " report source directory: " + sourceDirectory);
-            getLog().info(JGIVEN + parsedFormat + " report output directory: " + outputDirectory);
-            if (customCssFile != null && customCssFile.exists()) {
-                getLog().info(JGIVEN + parsedFormat + " report custom CSS file: " + customCssFile);
-            }
-            if (customJsFile != null && customJsFile.exists()) {
-                getLog().info(JGIVEN + parsedFormat + " report custom JS file: " + customJsFile);
-            }
-            getLog().info("Generating " + parsedFormat + " reports to " + outputDirectory + "...");
-
-            AbstractReportConfig config;
-            var generator = switch (parsedFormat) {
-                case ASCIIDOC -> {
-                    config = new AsciiDocReportConfig();
-                    yield new AsciiDocReportGenerator();
-                }
-                case TEXT -> {
-                    config = new PlainTextReportConfig();
-                    yield new PlainTextReportGenerator();
-                }
-                case HTML, HTML5 -> {
-                    Html5ReportConfig customConf = new Html5ReportConfig();
-                    customConf.setShowThumbnails(thumbnailsAreShown);
-                    customConf.setCustomCss(customCssFile);
-                    customConf.setCustomJs(customJsFile);
-                    config = customConf;
-                    yield new Html5ReportGenerator();
-                }
-                default -> {
-                    Html5ReportConfig customConf = new Html5ReportConfig();
-                    customConf.setShowThumbnails(thumbnailsAreShown);
-                    customConf.setCustomCss(customCssFile);
-                    customConf.setCustomJs(customJsFile);
-                    config = customConf;
-                    yield new Html5ReportGenerator();
-                }
-            };
-
-            config.setTitle(title);
-            config.setSourceDir(sourceDirectory);
-            config.setTargetDir(outputDirectory);
-            config.setExcludeEmptyScenarios(excludeEmptyScenarios);
-            generator.generateWithConfig(config);
-            getLog().info("-------------------------------------------------------------------");
-            getLog().info("Generated JGiven " + parsedFormat + " reports to directory " + outputDirectory);
-            getLog().info("-------------------------------------------------------------------");
-        } catch (Exception e) {
-            throw new MojoExecutionException("Error while trying to generate " + parsedFormat + " reports", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void selectOutputDirectory(ReportGenerator.Format parsedFormat) {
         if (this.outputDirectory != null) {
             return;
         }
-        switch (parsedFormat) {
+        switch(parsedFormat) {
             case HTML:
             case HTML5:
                 this.outputDirectory = new File(buildDirectory, "/jgiven-reports/html");
@@ -160,5 +108,4 @@ public class JGivenReportMojo extends AbstractMojo {
                 this.outputDirectory = new File(buildDirectory, "/jgiven-reports/text");
         }
     }
-
 }

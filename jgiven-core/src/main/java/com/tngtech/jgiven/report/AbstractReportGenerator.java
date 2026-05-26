@@ -21,34 +21,33 @@ import org.slf4j.LoggerFactory;
  *
  * The functionality is piped together for an easier and extendable interface to create a custom report
  * For examples see {@link com.tngtech.jgiven.report.asciidoc.AsciiDocReportGenerator}
- *
  */
 public abstract class AbstractReportGenerator {
-    private static final Logger log = LoggerFactory.getLogger( AbstractReportGenerator.class );
+
+    private static final Logger log = LoggerFactory.getLogger(AbstractReportGenerator.class);
 
     protected CompleteReportModel completeReportModel;
+
     public AbstractReportConfig config;
 
-    public void setConfig( AbstractReportConfig config ) {
-        this.config = config;
+    public void setConfig(AbstractReportConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void generateFromCommandLine( String... args ) {
-        setConfig( createReportConfig( args ) );
-        generateReport();
+    protected void generateFromCommandLine(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void generateWithConfig( AbstractReportConfig config ) {
-        setConfig( config );
-        generateReport();
+    public void generateWithConfig(AbstractReportConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void generateReport() {
         loadReportModel();
         try {
             generate();
-        } catch( Exception e ) {
-            log.error("JGivenReport has encountered the following exception: " + e + "\n" );
+        } catch (Exception e) {
+            log.error("JGivenReport has encountered the following exception: " + e + "\n");
             printUsageAndExit();
         }
     }
@@ -58,20 +57,18 @@ public abstract class AbstractReportGenerator {
     }
 
     public void loadReportModel() {
-        this.completeReportModel = config.getReportModel();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     *
      * @param args these are the command line arguments
      * @return an {@link AbstractReportConfig} where any option may be accessible via setter and getter
      */
-    public abstract AbstractReportConfig createReportConfig( String... args );
+    public abstract AbstractReportConfig createReportConfig(String... args);
 
     /**
      * This implements the main functionality of the report generator, utilizing the information
      * from the specialized {@link AbstractReportConfig}
      */
     public abstract void generate() throws Exception;
-
 }

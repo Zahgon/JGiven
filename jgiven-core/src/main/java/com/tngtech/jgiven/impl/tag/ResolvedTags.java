@@ -10,40 +10,38 @@ import java.util.stream.Collectors;
  * Container for styled tags declared on a scenario, including the necessary parents to display them.
  */
 public class ResolvedTags {
+
     List<ResolvedTag> resolvedTags = new ArrayList<>();
 
     public List<Tag> getDeclaredTags() {
-        return resolvedTags.stream().map(resolvedTag -> resolvedTag.tag).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("CheckStyle")
     public Set<Tag> getAncestors() {
-        return resolvedTags.stream()
-            .flatMap(resolvedTag -> resolvedTag.ancestors.stream())
-            .collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return resolvedTags.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A single tag declared for a scenario and the ancestors necessary to display it.
      */
     public static class ResolvedTag {
+
         public final Tag tag;
+
         public final List<Tag> ancestors;
 
         ResolvedTag(Tag tag, List<Tag> ancestors) {
-
             this.tag = tag;
             this.ancestors = ancestors;
         }
     }
 
     static ResolvedTags from(ResolvedTag resolvedTag) {
-        ResolvedTags wrapper = new ResolvedTags();
-        wrapper.resolvedTags.add(resolvedTag);
-        return wrapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
